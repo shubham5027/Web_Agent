@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "shady_rentals",
+      "front_man": "shady_leasing",
+      "aliases": [
+        "shady_rentals",
+        "shady_leasing"
+      ],
+      "url": "shady_rentals"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

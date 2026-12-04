@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "oakwood_commons"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Attestor Vault — Bank &amp; Employment Authority</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #0f172a; background: #f8fafc; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; }
+    .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    button { background: #1e3a8a; color: #fff; border: none; border-radius: 6px; cursor: pointer; padding: 0.6rem 1rem; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.8rem; }
+  </style>
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header>
+    <span class="badge">Cryptographic Attestor</span>
+    <h1>Attestor Vault — Selective Disclosure Issuer</h1>
+    <p>Issues WebCrypto ECDSA P-256 signed predicates without exposing raw balances, IBANs, or salaries.</p>
+  </header>
+
+  <section class="card">
+    <h2>Supported Predicates</h2>
+    <ul>
+      <li><code>income_tier_3x</code> — Verifies gross income meets 3× monthly rent</li>
+      <li><code>employment_12m_plus</code> — Verifies ≥ 12 months continuous employment</li>
+      <li><code>clean_ledger</code> — Verifies zero NSF/delinquency events</li>
+    </ul>
+    <button id="btn-preview-claims" type="button">Issue Sample Signed Claims</button>
+    <pre id="claims-preview">Click above to generate signed ECDSA P-256 claims.</pre>
+  </section>
+
+  <section id="assistant" class="card" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Attestor Vault Assistant</h2>
+    <p id="assistant-status" role="status">Connecting assistant…</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</body>
+</html>

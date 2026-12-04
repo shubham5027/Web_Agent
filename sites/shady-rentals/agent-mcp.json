@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "shady_rentals",
+  "front_man": "shady_leasing",
+  "available": false,
+  "reason": "Static bundle."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "did:web:shady-rentals.vercel.app",
+  "name": "Shady Rentals",
+  "origin": "https://shady-rentals.vercel.app",
+  "publicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "4tgYgD8CefMQKt4pTTs7aiQFPTA8VLlt-7GgA1fEsgQ",
+    "y": "tOUZZZYcxRcH4pEMqzj1YTQfAbpXpfiSD2Wk1FbXtYU",
+    "ext": true
+  },
+  "issuedAt": "2026-12-01T00:00:00.000Z",
+  "expiresAt": "2027-12-01T00:00:00.000Z",
+  "signature": "jtvu2ekHAN3xXweYhTGu0IUJawNIM-c0xrT7FneNR3i3Lb4bqR60xrWRX6NXy0k1LLpaBu0agRpIBKpVLXg_Pw"
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harbor_lofts",
+      "front_man": "harbor_leasing",
+      "aliases": [
+        "harbor_lofts",
+        "harbor_leasing"
+      ],
+      "url": "harbor_lofts"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

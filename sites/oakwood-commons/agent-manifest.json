@@ -1,0 +1,77 @@
+{
+  "brand": "Oakwood Commons Leasing",
+  "networks": [
+    {
+      "name": "oakwood_commons",
+      "front_man": "oakwood_leasing",
+      "hocon": "./oakwood_commons.network.json",
+      "description": "Verified Landlord B: 2BR Oakwood Garden ($2,150/mo, utilities included), predicate-based eligibility, and tour booking.",
+      "tags": [
+        "agentified-website",
+        "leaseproof-landlord"
+      ],
+      "sample_queries": [
+        "What apartments are available at Oakwood Commons and are utilities included?",
+        "Check if a tenant with 3x income, 12m+ employment, and clean ledger qualifies for 2BR Oakwood Garden.",
+        "Request a tour for 2BR Oakwood Garden on 2026-12-10 at 13:00."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Verified landlord origin; exposes read and tour-confirmation actions to allowlisted renter origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "oakwood_commons",
+    "front_man": "oakwood_leasing",
+    "available": false,
+    "reason": "Static bundle; cross-origin access uses the action bridge."
+  },
+  "theme": {
+    "primary": "#166534"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "oakwood_commons",
+        "front_man": "oakwood_leasing",
+        "aliases": [
+          "oakwood_commons",
+          "oakwood_leasing"
+        ],
+        "url": "oakwood_commons"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_listings",
+      "check_eligibility",
+      "request_tour"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+name = "leaseproof-llm-proxy"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+UPSTREAM_BASE_URL = "https://api.otari.ai/api/v1"
+UPSTREAM_MODEL = "deepinfra:nvidia/nemotron-3.5-lightning-30b-a3b"
+DAILY_REQUEST_CAP = "100"
+DAILY_TOKEN_CAP = "150000"
+ALLOWED_ORIGINS = "https://renter-desk.vercel.app"
+
+[[kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "7e41e23caf1149b99d096accb94d7350"
+
+# Set secret via Wrangler (never commit real keys):
+# npx wrangler secret put UPSTREAM_API_KEY

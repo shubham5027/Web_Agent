@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "renter_desk",
+      "front_man": "renter_assistant",
+      "aliases": [
+        "renter_desk",
+        "renter_assistant"
+      ],
+      "url": "renter_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

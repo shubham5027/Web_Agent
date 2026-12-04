@@ -1,0 +1,26 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
+
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
+
+/*.network.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
+
+/.well-known/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
+
+/bridge/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
+
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

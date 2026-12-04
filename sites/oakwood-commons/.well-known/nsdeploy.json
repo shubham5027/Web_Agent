@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "oakwood_commons",
+      "front_man": "oakwood_leasing",
+      "aliases": [
+        "oakwood_commons",
+        "oakwood_leasing"
+      ],
+      "url": "oakwood_commons"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

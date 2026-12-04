@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "attestor_vault",
+  "front_man": "attestor_agent",
+  "available": false,
+  "reason": "Static bundle; cross-origin access uses the action bridge."
+}

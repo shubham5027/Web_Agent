@@ -1,0 +1,16 @@
+{
+  "name": "@leaseproof/nanda-trust-gate",
+  "version": "0.1.0",
+  "description": "Zero-dependency WebCrypto ECDSA P-256 & SHA-256 fail-closed trust gate for Open Agentic Web peers.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./autodiscovery": "./autodiscovery.js",
+    "./crypto-verify": "./crypto-verify.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

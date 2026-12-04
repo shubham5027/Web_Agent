@@ -1,0 +1,15 @@
+{
+  "id": "did:web:attestor-vault.vercel.app",
+  "name": "Attestor Vault",
+  "origin": "https://attestor-vault.vercel.app",
+  "publicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "ZHCI9arT8l82luUyacZOQ3I4Ecz96kxUlnK1vlSWPRA",
+    "y": "mFqJ-BqJuKwoTEUi1aE9YSzOFXwxZzJ36aXxgQjIAEM",
+    "ext": true
+  },
+  "issuedAt": "2026-12-01T00:00:00.000Z",
+  "expiresAt": "2027-12-01T00:00:00.000Z",
+  "signature": "rOcxH5nx38D5zfTPEe9hKJnKTLMJ_ZOdKCeOG4vUBXfVXZsy9TmnaIfMYGUhWBrUSeJdMSvvoOal2lPmhILtXQ"
+}

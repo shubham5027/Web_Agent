@@ -1,0 +1,15 @@
+{
+  "id": "did:web:oakwood-commons.vercel.app",
+  "name": "Oakwood Commons",
+  "origin": "https://oakwood-commons.vercel.app",
+  "publicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "lz0qE1rLzN39_L3HFJiAwuRUn-WUpo9MVPsPTeoxtzI",
+    "y": "4LGNCL8bwvfGRM-szB4VTurw3eFtN_4L_84G2NidWyw",
+    "ext": true
+  },
+  "issuedAt": "2026-12-01T00:00:00.000Z",
+  "expiresAt": "2027-12-01T00:00:00.000Z",
+  "signature": "A2rhbLNusDCXvbpFF5rGfGbaY31eL25i0ornBMyJ4I2r8CM2guF0t36I21xleTz-L4sjQh_dzMKRJMhyZ2cgDA"
+}

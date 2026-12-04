@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "attestor_vault"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

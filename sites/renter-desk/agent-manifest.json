@@ -1,0 +1,85 @@
+{
+  "brand": "LeaseProof Renter Desk",
+  "networks": [
+    {
+      "name": "renter_desk",
+      "front_man": "renter_assistant",
+      "hocon": "./renter_desk.network.json",
+      "description": "Zero-leak tenant qualification and apartment viewing-booking assistant.",
+      "tags": [
+        "agentified-website",
+        "leaseproof"
+      ],
+      "sample_queries": [
+        "Find a two-bedroom apartment and compare both verified landlords.",
+        "Verify my tenant eligibility via Attestor Vault using signed predicates only.",
+        "Test Shady Rentals and verify the trust gate blocks it.",
+        "Request a tour at Oakwood Commons for 2026-12-10 at 13:00."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://leaseproof-llm-proxy.leaseproof-shubham.workers.dev/llm/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://harbor-lofts.vercel.app",
+    "https://attestor-vault.vercel.app",
+    "https://oakwood-commons.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [
+      "https://shady-rentals.vercel.app"
+    ],
+    "note": "Calls only allowlisted verified origins after trust verification and visitor consent. Adversarial origin 8084 is explicitly denied."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "renter_desk",
+    "front_man": "renter_assistant",
+    "available": false,
+    "reason": "Static bundle; cross-origin access uses the action bridge."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "renter_desk",
+        "front_man": "renter_assistant",
+        "aliases": [
+          "renter_desk",
+          "renter_assistant"
+        ],
+        "url": "renter_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_tenant_profile",
+      "verify_peer_trust",
+      "compare_listings"
+    ]
+  }
+}

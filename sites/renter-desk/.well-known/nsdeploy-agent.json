@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "renter_desk",
+  "front_man": "renter_assistant",
+  "available": false,
+  "reason": "Static bundle; cross-origin access uses the action bridge."
+}

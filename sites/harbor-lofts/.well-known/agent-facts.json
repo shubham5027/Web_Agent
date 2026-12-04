@@ -1,0 +1,15 @@
+{
+  "id": "did:web:harbor-lofts.vercel.app",
+  "name": "Harbor Lofts",
+  "origin": "https://harbor-lofts.vercel.app",
+  "publicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "7-CmecrHC8zA8RefKdUGrm-mLDfatFn2cgjyzLN-YZE",
+    "y": "acuNxkh5ZZ0ugCm_skai9uVLmltrm7Mct4tmeRn_Gkg",
+    "ext": true
+  },
+  "issuedAt": "2026-12-01T00:00:00.000Z",
+  "expiresAt": "2027-12-01T00:00:00.000Z",
+  "signature": "IyoEOS_Lw2u9CcS1fsIk7w3NH6yD_zxh0jiNTQwKmn8A3xQ57gtrMRo1BSjeMnOROE5hjEMEw6lIiGXrnlL4Gw"
+}

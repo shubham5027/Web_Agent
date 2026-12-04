@@ -1,0 +1,17 @@
+{
+  "name": "@leaseproof/selective-disclosure-bridge",
+  "version": "0.1.0",
+  "description": "Zero-dependency ECDSA P-256 signed predicate issuance, verification, and fail-closed PII firewall.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./issuer": "./issuer.js",
+    "./verifier": "./verifier.js",
+    "./pii-firewall": "./pii-firewall.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

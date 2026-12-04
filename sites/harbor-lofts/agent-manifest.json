@@ -1,0 +1,77 @@
+{
+  "brand": "Harbor Lofts Leasing",
+  "networks": [
+    {
+      "name": "harbor_lofts",
+      "front_man": "harbor_leasing",
+      "hocon": "./harbor_lofts.network.json",
+      "description": "Verified Landlord A: 2BR Harbor View ($2,400/mo), predicate-based eligibility checks, and tour booking.",
+      "tags": [
+        "agentified-website",
+        "leaseproof-landlord"
+      ],
+      "sample_queries": [
+        "What apartments are available at Harbor Lofts and what are the pet and utility policies?",
+        "Check if a tenant with 3x income, 12m+ employment, and clean ledger qualifies for 2BR Harbor View.",
+        "Request a tour for 2BR Harbor View on 2026-12-10 at 14:00."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Verified landlord origin; exposes read and tour-confirmation actions to allowlisted renter origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harbor_lofts",
+    "front_man": "harbor_leasing",
+    "available": false,
+    "reason": "Static bundle; cross-origin access uses the action bridge."
+  },
+  "theme": {
+    "primary": "#0f4c81"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "harbor_lofts",
+        "front_man": "harbor_leasing",
+        "aliases": [
+          "harbor_lofts",
+          "harbor_leasing"
+        ],
+        "url": "harbor_lofts"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_listings",
+      "check_eligibility",
+      "request_tour"
+    ]
+  }
+}

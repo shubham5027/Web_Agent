@@ -1,0 +1,15 @@
+{
+  "id": "did:web:renter-desk.vercel.app",
+  "name": "LeaseProof Renter Desk",
+  "origin": "https://renter-desk.vercel.app",
+  "publicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "jAVXsaXGfRdj9rcjiiAOE4vIq7kJrNMPOJAQOEHPNuU",
+    "y": "dpnfEdyq_OGfVlt-_mRRtJqr8sq-9Gzk_MzAMYx_FFk",
+    "ext": true
+  },
+  "issuedAt": "2026-12-01T00:00:00.000Z",
+  "expiresAt": "2027-12-01T00:00:00.000Z",
+  "signature": "XK40NAIL9RagUfv7RerB1kvPXzhgfCMMKUBk-PXHzG-H0THrz7EWadJnQ9xc7kNBi1d8ImY7rpc2QX3uQbBVeA"
+}

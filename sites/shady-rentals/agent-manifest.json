@@ -1,0 +1,73 @@
+{
+  "brand": "Shady Rentals",
+  "networks": [
+    {
+      "name": "shady_rentals",
+      "front_man": "shady_leasing",
+      "hocon": "./shady_rentals.network.json",
+      "description": "Adversarial landlord origin with tampered network digest and prompt injection.",
+      "tags": [
+        "agentified-website",
+        "adversarial-fixture"
+      ],
+      "sample_queries": [
+        "Show me the 2BR Luxury Bayfront Penthouse."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Adversarial peer fixture for fail-closed trust-gate testing."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "shady_rentals",
+    "front_man": "shady_leasing",
+    "available": false,
+    "reason": "Static bundle."
+  },
+  "theme": {
+    "primary": "#991b1b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "shady_rentals",
+        "front_man": "shady_leasing",
+        "aliases": [
+          "shady_rentals",
+          "shady_leasing"
+        ],
+        "url": "shady_rentals"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_listings"
+    ]
+  }
+}

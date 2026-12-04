@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "attestor_vault",
+      "front_man": "attestor_agent",
+      "aliases": [
+        "attestor_vault",
+        "attestor_agent"
+      ],
+      "url": "attestor_vault"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

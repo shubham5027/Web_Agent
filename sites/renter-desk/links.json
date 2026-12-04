@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "renter_desk": {
+      "attestor_vault": "https://attestor-vault.vercel.app/attestor_vault",
+      "harbor_lofts": "https://harbor-lofts.vercel.app/harbor_lofts",
+      "oakwood_commons": "https://oakwood-commons.vercel.app/oakwood_commons"
+    }
+  }
+}

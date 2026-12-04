@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oakwood Commons — Verified Landlord B</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #0f172a; background: #f8fafc; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; }
+    .badge { display: inline-block; background: #dcfce7; color: #166534; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    label { display: block; margin-top: 0.75rem; font-weight: 500; }
+    input, select, button { margin-top: 0.25rem; padding: 0.5rem; font-size: 1rem; }
+    button { background: #166534; color: #fff; border: none; border-radius: 6px; cursor: pointer; padding: 0.6rem 1rem; }
+  </style>
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header>
+    <span class="badge">Verified Landlord B</span>
+    <h1>Oakwood Commons — 2BR Oakwood Garden</h1>
+    <p>118 Oakwood Terrace, Apt 2A · $2,150/mo · $1,800 Security Deposit</p>
+  </header>
+
+  <section class="card">
+    <h2>Property Terms</h2>
+    <ul>
+      <li><strong>Monthly Rent:</strong> $2,150 (2 Bed / 1.5 Bath, 980 sq ft)</li>
+      <li><strong>Utilities:</strong> All utilities included (electric, gas, water, trash, gigabit fiber)</li>
+      <li><strong>Pet Policy:</strong> 1 cat or small dog up to 35 lbs ($35/mo pet rent, $200 pet deposit)</li>
+      <li><strong>Eligibility Requirements:</strong> 3x income tier, 12+ months employment, clean ledger (verified via signed predicates only)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Book a Tour Directly</h2>
+    <form id="tour-form">
+      <label>Visitor Name <input name="visitorName" type="text" required placeholder="Alex Rivera" /></label>
+      <label>Date <input name="date" type="date" required value="2026-12-10" /></label>
+      <label>Slot
+        <select name="slot">
+          <option value="09:30">09:30</option>
+          <option value="13:00" selected>13:00</option>
+          <option value="15:30">15:30</option>
+        </select>
+      </label>
+      <button type="submit">Request Tour</button>
+    </form>
+    <p id="tour-form-status" role="status"></p>
+    <div id="booking-log"></div>
+  </section>
+
+  <section id="assistant" class="card" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Oakwood Commons Assistant</h2>
+    <p id="assistant-status" role="status">Connecting assistant…</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</body>
+</html>
