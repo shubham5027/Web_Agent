@@ -14,6 +14,7 @@ import {
 import {
   calculateMonthlyCost,
   calculateMoveInCost,
+  formatSafeCurrency,
   rankApartments,
 } from "../core/ranking.js";
 import {
@@ -96,6 +97,35 @@ test("core/ranking: calculates monthly cost, move-in cost, and ranks Harbor Loft
   assert.equal(ranked[0].rank, 1);
   assert.equal(ranked[1].id, "harbor-2br");
   assert.equal(ranked[1].rank, 2);
+});
+
+test("core/ranking: never returns NaN on malformed or missing pricing fields", () => {
+  const brokenListing = {
+    id: "broken-unit",
+    name: "Incomplete Unit",
+    monthlyRent: 2000,
+    utilitiesIncluded: false,
+    estimatedUtilities: "TBD",
+    securityDeposit: NaN,
+  };
+  const monthly = calculateMonthlyCost(brokenListing);
+  assert.equal(monthly.available, false);
+  assert.equal(monthly.totalMonthlyCost, null);
+  assert.ok(monthly.missingFields.includes("estimatedUtilities"));
+
+  const moveIn = calculateMoveInCost(brokenListing);
+  assert.equal(moveIn.available, false);
+  assert.equal(moveIn.totalMoveInCost, null);
+  assert.ok(moveIn.missingFields.includes("securityDeposit"));
+
+  const ranked = rankApartments([brokenListing, ...fixtures.listings]);
+  assert.equal(ranked[0].id, "oakwood-2br");
+  const brokenRanked = ranked.find((r) => r.id === "broken-unit");
+  assert.equal(brokenRanked.pricingAvailable, false);
+  assert.equal(brokenRanked.annualizedCost, null);
+  assert.equal(formatSafeCurrency(brokenRanked.monthly.totalMonthlyCost), "Unavailable");
+  assert.equal(formatSafeCurrency(NaN), "Unavailable");
+  assert.equal(formatSafeCurrency(2400), "$2,400");
 });
 
 test("core/booking: validates dates, slots, conflicts, and generates deterministic receipts", () => {

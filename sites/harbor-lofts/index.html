@@ -6,12 +6,18 @@
   <title>Harbor Lofts — Verified Landlord A</title>
   <link rel="agent-manifest" href="./agent-manifest.json" />
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #0f172a; background: #f8fafc; }
-    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; }
-    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
-    label { display: block; margin-top: 0.75rem; font-weight: 500; }
-    input, select, button { margin-top: 0.25rem; padding: 0.5rem; font-size: 1rem; }
-    button { background: #0f4c81; color: #fff; border: none; border-radius: 6px; cursor: pointer; padding: 0.6rem 1rem; }
+    :root { --ink:#10233a; --navy:#0b2845; --blue:#1774b7; --line:#d7e3ed; --paper:#f4f8fb; }
+    * { box-sizing:border-box; } body { font-family:Inter,ui-sans-serif,system-ui,sans-serif; max-width:1180px; margin:0 auto; padding:0 28px 72px; color:var(--ink); background:var(--paper); line-height:1.55; }
+    body::before { content:"HARBOR LOFTS     WATERFRONT RESIDENCES"; display:block; margin:0 -28px 32px; padding:18px 28px; background:var(--navy); color:#fff; font-size:.82rem; font-weight:800; letter-spacing:.13em; }
+    header { min-height:320px; padding:42px; display:flex; flex-direction:column; justify-content:flex-end; border-radius:22px; overflow:hidden; color:#fff; background:linear-gradient(115deg,rgba(5,27,48,.94),rgba(5,50,83,.52)),linear-gradient(145deg,#174d72,#74b9d9 52%,#e4ba8d); box-shadow:0 22px 46px rgba(11,40,69,.17); }
+    header h1 { font-size:clamp(2.2rem,5vw,4.1rem); line-height:1; letter-spacing:-.045em; margin:13px 0; max-width:650px; } header p { color:#e4f1f8; font-size:1.05rem; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:27px; margin:24px 0; box-shadow:0 8px 25px rgba(18,49,74,.04); }
+    .badge { display:inline-block; background:#dcf5e9; color:#08734d; padding:5px 10px; border-radius:999px; font-size:.73rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
+    h2 { font-size:1.2rem; margin-top:0; } ul { list-style:none; padding:0; display:grid; gap:14px; } li { border-left:3px solid #65b6e5; padding-left:14px; color:#526579; } li strong { color:var(--ink); }
+    label { display:block; margin-top:13px; font-size:.84rem; font-weight:750; } input,select { width:100%; margin-top:5px; padding:11px 12px; border:1px solid #b8c9d6; border-radius:8px; font:inherit; }
+    button { margin-top:18px; background:#1774b7; color:#fff; border:0; border-radius:8px; cursor:pointer; padding:12px 16px; font:inherit; font-weight:800; } button:hover { background:#0b5e99; } #tour-form-status { color:#08734d; font-weight:700; } #booking-log { margin-top:12px; } #assistant { background:#f9fcff; } #assistant-status { color:#49647b; font-weight:600; }
+    @media (min-width:820px) { body > .card:nth-of-type(2) { max-width:460px; margin-left:auto; margin-top:-182px; position:relative; background:var(--navy); color:#fff; border:0; } body > .card:nth-of-type(2) h2 { color:#fff; } }
+    @media (max-width:600px) { body { padding:0 16px 44px; } body::before { margin:0 -16px 20px; padding:15px 16px; font-size:.68rem; } header { padding:28px; min-height:275px; } }
   </style>
   <script type="module" src="./script.js"></script>
   <script type="module" src="./site.js"></script>

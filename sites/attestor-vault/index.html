@@ -6,11 +6,13 @@
   <title>Attestor Vault — Bank &amp; Employment Authority</title>
   <link rel="agent-manifest" href="./agent-manifest.json" />
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #0f172a; background: #f8fafc; }
-    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; }
-    .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
-    button { background: #1e3a8a; color: #fff; border: none; border-radius: 6px; cursor: pointer; padding: 0.6rem 1rem; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.8rem; }
+    :root { --ink:#172554; --blue:#3454d1; --violet:#6948c7; --paper:#f5f7ff; --line:#d9e0fa; }
+    * { box-sizing:border-box; } body { font-family:Inter,ui-sans-serif,system-ui,sans-serif; max-width:1100px; margin:0 auto; padding:0 28px 72px; color:var(--ink); background:var(--paper); line-height:1.55; }
+    body::before { content:"ATTESTOR VAULT     IDENTITY & ELIGIBILITY"; display:block; margin:0 -28px 32px; padding:18px 28px; background:#101b43; color:#fff; font-size:.8rem; font-weight:800; letter-spacing:.13em; }
+    header { padding:40px; border-radius:22px; color:#fff; background:radial-gradient(circle at 84% 15%,rgba(152,129,255,.68),transparent 28%),linear-gradient(125deg,#101b43,#263f9f 64%,#496ad8); box-shadow:0 22px 46px rgba(30,49,135,.18); } header h1 { font-size:clamp(2.1rem,5vw,4rem); line-height:1.02; letter-spacing:-.045em; margin:14px 0; max-width:720px; } header p { max-width:650px; color:#e4e9ff; font-size:1.05rem; }
+    .badge { display:inline-block; background:#e5e8ff; color:#2e46ae; padding:5px 10px; border-radius:999px; font-size:.73rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; } .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:27px; margin:24px 0; box-shadow:0 8px 25px rgba(42,62,141,.04); } h2 { margin-top:0; font-size:1.2rem; }
+    ul { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } li { padding:17px; border:1px solid #dfe5ff; border-radius:12px; background:#fafbff; font-size:.9rem; } code { color:#344ac1; font-weight:800; } button { background:#344fc7; color:#fff; border:0; border-radius:8px; cursor:pointer; padding:12px 16px; font:inherit; font-weight:800; } button:hover { background:#263fa5; } pre { margin-top:18px; background:#101b43; color:#e2e8f0; padding:18px; border-radius:12px; overflow:auto; font-size:.8rem; max-height:330px; } #assistant { background:#fafbff; } #assistant-status { color:#4d5e99; font-weight:600; }
+    @media (max-width:680px) { body { padding:0 16px 44px; } body::before { margin:0 -16px 20px; padding:15px 16px; font-size:.68rem; } header { padding:28px; } ul { grid-template-columns:1fr; } }
   </style>
   <script type="module" src="./script.js"></script>
   <script type="module" src="./site.js"></script>

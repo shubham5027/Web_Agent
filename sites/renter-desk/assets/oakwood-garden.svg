@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="2BR Oakwood Garden modern courtyard apartment interior">
+  <defs>
+    <linearGradient id="gardenBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e4efe7"/>
+      <stop offset="100%" stop-color="#c3dcc9"/>
+    </linearGradient>
+    <linearGradient id="oakFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5dac7"/>
+      <stop offset="100%" stop-color="#cfbfa4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="#f7f5f0"/>
+  <!-- Arch patio glass doors -->
+  <rect x="70" y="38" width="660" height="288" rx="12" fill="url(#gardenBg)"/>
+  <!-- Lush garden trees & foliage -->
+  <circle cx="190" cy="215" r="95" fill="#2a684f" opacity="0.82"/>
+  <circle cx="315" cy="180" r="115" fill="#184e3b" opacity="0.88"/>
+  <circle cx="485" cy="195" r="105" fill="#2e7457" opacity="0.82"/>
+  <circle cx="620" cy="215" r="90" fill="#1b5641" opacity="0.86"/>
+  <rect x="70" y="268" width="660" height="58" fill="#8fb596"/>
+  <path d="M70 296 L730 296" stroke="#dfeadf" stroke-width="4" opacity="0.6"/>
+  <!-- Door frames -->
+  <rect x="70" y="38" width="660" height="288" rx="12" fill="none" stroke="#2c3e35" stroke-width="10"/>
+  <line x1="290" y1="38" x2="290" y2="326" stroke="#2c3e35" stroke-width="6"/>
+  <line x1="510" y1="38" x2="510" y2="326" stroke="#2c3e35" stroke-width="6"/>
+  <!-- Warm floor -->
+  <rect x="0" y="326" width="800" height="154" fill="url(#oakFloor)"/>
+  <!-- Cream linen sofa & warm wood credenza -->
+  <rect x="115" y="362" width="570" height="86" rx="12" fill="#fbfaf7" opacity="0.9"/>
+  <rect x="150" y="302" width="280" height="68" rx="12" fill="#e8e2d5" stroke="#c8bfae" stroke-width="2"/>
+  <rect x="166" y="282" width="120" height="34" rx="8" fill="#f2ede4"/>
+  <rect x="294" y="282" width="120" height="34" rx="8" fill="#f2ede4"/>
+  <!-- Accent emerald cushion -->
+  <rect x="180" y="294" width="38" height="34" rx="7" fill="#0f766e"/>
+  <!-- Oak dining/side table & lamp -->
+  <rect x="490" y="314" width="160" height="56" rx="8" fill="#9c7b57"/>
+  <rect x="520" y="256" width="44" height="28" rx="4" fill="#faf7f0" stroke="#c5baa8" stroke-width="2"/>
+  <rect x="539" y="284" width="6" height="30" fill="#3a4a42"/>
+  <ellipse cx="542" cy="314" rx="16" ry="4" fill="#3a4a42"/>
+  <!-- Daylight wash -->
+  <polygon points="290,38 510,38 620,480 200,480" fill="#ffffff" opacity="0.1"/>
+</svg>

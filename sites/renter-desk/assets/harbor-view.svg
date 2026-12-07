@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="2BR Harbor View modern waterfront apartment interior">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8ebe8"/>
+      <stop offset="55%" stop-color="#f2f6f2"/>
+      <stop offset="100%" stop-color="#e5ece8"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#194d44"/>
+      <stop offset="60%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#2e8b80"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfd2bc"/>
+      <stop offset="100%" stop-color="#c9b698"/>
+    </linearGradient>
+  </defs>
+  <!-- Background wall & window frame -->
+  <rect width="800" height="480" fill="#f5f3ee"/>
+  <rect x="44" y="34" width="712" height="292" rx="6" fill="url(#sky)"/>
+  <!-- Distant skyline & harbor -->
+  <path d="M44 218 L140 218 L140 165 L195 165 L195 218 L245 218 L245 142 L310 142 L310 218 L390 218 L390 176 L455 176 L455 218 L540 218 L540 155 L615 155 L615 218 L756 218 L756 250 L44 250 Z" fill="#b7cec9" opacity="0.55"/>
+  <rect x="44" y="246" width="712" height="80" fill="url(#water)"/>
+  <!-- Sailboats on harbor -->
+  <polygon points="210,275 210,235 236,270" fill="#ffffff" opacity="0.9"/>
+  <polygon points="560,268 560,224 590,264" fill="#ffffff" opacity="0.85"/>
+  <path d="M160 284 Q240 278 320 284" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.35"/>
+  <path d="M480 296 Q560 290 640 296" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.35"/>
+  <!-- Window mullions -->
+  <rect x="44" y="34" width="712" height="292" rx="6" fill="none" stroke="#183a2f" stroke-width="10"/>
+  <line x1="280" y1="34" x2="280" y2="326" stroke="#183a2f" stroke-width="6"/>
+  <line x1="520" y1="34" x2="520" y2="326" stroke="#183a2f" stroke-width="6"/>
+  <!-- Warm oak floor -->
+  <rect x="0" y="326" width="800" height="154" fill="url(#floor)"/>
+  <line x1="0" y1="365" x2="800" y2="365" stroke="#bfa989" stroke-width="1.5" opacity="0.5"/>
+  <line x1="0" y1="415" x2="800" y2="415" stroke="#bfa989" stroke-width="1.5" opacity="0.5"/>
+  <!-- Sunlit rug & sofa -->
+  <rect x="130" y="362" width="540" height="86" rx="10" fill="#f7f5f0" opacity="0.88"/>
+  <rect x="195" y="294" width="330" height="72" rx="14" fill="#184e3b"/>
+  <rect x="210" y="274" width="142" height="36" rx="10" fill="#23644d"/>
+  <rect x="364" y="274" width="146" height="36" rx="10" fill="#23644d"/>
+  <rect x="188" y="314" width="22" height="54" rx="8" fill="#133a2c"/>
+  <rect x="510" y="314" width="22" height="54" rx="8" fill="#133a2c"/>
+  <!-- Coffee table & architectural plant -->
+  <rect x="290" y="384" width="150" height="22" rx="6" fill="#8f7253"/>
+  <rect x="318" y="406" width="8" height="20" fill="#6b543b"/>
+  <rect x="404" y="406" width="8" height="20" fill="#6b543b"/>
+  <rect x="612" y="324" width="46" height="52" rx="8" fill="#d9d5cc"/>
+  <path d="M635 324 C615 270 590 250 612 224 C625 255 635 280 635 324 Z" fill="#1d5f47"/>
+  <path d="M635 324 C645 268 672 246 664 215 C644 245 636 278 635 324 Z" fill="#2d7a5e"/>
+  <!-- Sunlight beam -->
+  <polygon points="280,34 520,34 640,480 180,480" fill="#ffffff" opacity="0.09"/>
+</svg>

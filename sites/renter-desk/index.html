@@ -3,135 +3,347 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LeaseProof — Zero-Leak Renter Desk</title>
+  <title>LeaseProof — AI Rental Concierge &amp; Verified Marketplace</title>
   <link rel="agent-manifest" href="./agent-manifest.json" />
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.45; }
-    header { background: #0f172a; color: #fff; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-    header h1 { margin: 0; font-size: 1.25rem; }
-    .subtitle { font-size: 0.875rem; color: #94a3b8; }
-    .layout { display: grid; grid-template-columns: 420px 1fr; gap: 1.25rem; padding: 1.25rem; max-width: 1480px; margin: 0 auto; }
-    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
-    .pane { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
-    .pane h2 { margin-top: 0; font-size: 1.1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; }
-    .section { margin-bottom: 1.25rem; }
-    .section h3 { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.03em; color: #475569; margin-bottom: 0.5rem; }
-    .btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .peer-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.75rem; margin-top: 0.5rem; font-size: 0.84rem; }
-    .peer-card.ok { border-color: #10b981; background: #ecfdf5; }
-    .peer-card.fail { border-color: #ef4444; background: #fef2f2; }
-    .tag { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; }
-    .tag.ok { background: #047857; color: #fff; }
-    .tag.fail { background: #b91c1c; color: #fff; }
-    .disclosure-grid { display: grid; gap: 0.35rem; font-size: 0.84rem; }
-    .disclosure-row { display: flex; justify-content: space-between; padding: 0.35rem 0.55rem; background: #f8fafc; border-radius: 6px; }
-    .shared { color: #047857; font-weight: 600; }
-    .withheld { color: #b91c1c; font-weight: 600; }
-    .event-row { font-size: 0.8rem; padding: 0.4rem 0.55rem; border-radius: 4px; margin-top: 0.3rem; background: #f8fafc; border-left: 3px solid #94a3b8; }
-    .event-row.ok { border-left-color: #10b981; }
-    .event-row.fail { border-left-color: #ef4444; }
-    button.primary { background: #0f766e; color: #fff; border: none; border-radius: 6px; padding: 0.5rem 0.85rem; cursor: pointer; font-weight: 600; }
-    button.secondary { background: #e2e8f0; color: #0f172a; border: none; border-radius: 6px; padding: 0.45rem 0.75rem; cursor: pointer; font-size: 0.84rem; font-weight: 500; }
-    button.danger { background: #b91c1c; color: #fff; border: none; border-radius: 6px; padding: 0.5rem 0.85rem; cursor: pointer; font-weight: 600; }
-    .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
-    .settings-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.85rem; margin-bottom: 1rem; font-size: 0.875rem; }
-    .settings-box label { display: block; margin-top: 0.5rem; font-weight: 500; }
-    .settings-box input, .settings-box select { width: 100%; padding: 0.42rem; margin-top: 0.2rem; border: 1px solid #cbd5e1; border-radius: 6px; }
-  </style>
+  <link rel="stylesheet" href="./styles.css" />
   <script type="module" src="./script.js"></script>
   <script type="module" src="./site.js"></script>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>LeaseProof — Zero-Leak Renter Desk</h1>
-      <div class="subtitle">Open Agentic Web · ECDSA P-256 + SHA-256 Trust Gate + Selective Disclosure</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L3 7v6c0 5.25 3.8 10.1 9 11 5.2-.9 9-5.75 9-11V7l-9-5z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <span>LeaseProof</span>
+      </div>
+
+      <nav class="main-nav" role="tablist" aria-label="Primary Navigation">
+        <button class="nav-btn active" type="button" role="tab" aria-selected="true" data-tab-target="home">Home</button>
+        <button class="nav-btn" type="button" role="tab" aria-selected="false" data-tab-target="discover">Discover Apartments</button>
+        <button class="nav-btn" type="button" role="tab" aria-selected="false" data-tab-target="trust">Trust Center</button>
+        <button class="nav-btn" type="button" role="tab" aria-selected="false" data-tab-target="privacy">Privacy Center</button>
+        <button class="nav-btn" type="button" role="tab" aria-selected="false" data-tab-target="bookings">My Bookings</button>
+      </nav>
+
+      <div class="header-status">
+        <span id="pill-ai-status" class="status-pill"><span class="status-dot"></span>AI: Connecting…</span>
+        <span id="pill-trust-status" class="status-pill"><span class="status-dot"></span>Trust: 0 verified</span>
+        <span id="pill-privacy-status" class="status-pill"><span class="status-dot"></span>Privacy: Active</span>
+        <span class="user-chip" title="Demo Renter Profile">
+          <span class="avatar" aria-hidden="true">AR</span>
+          <span>Alex Rivera</span>
+        </span>
+        <button id="btn-dev-mode" class="btn btn-secondary btn-sm" type="button" aria-pressed="false">Developer Mode</button>
+      </div>
     </div>
-    <span class="tag ok">5-Origin Ecosystem</span>
   </header>
 
-  <main class="layout">
-    <aside class="pane" aria-label="Live Trust & Disclosure Inspector">
-      <h2>Live Trust &amp; Disclosure Inspector</h2>
+  <main class="container">
+    <!-- 1. HOME -->
+    <section id="panel-home" class="view-panel" data-tab-panel="home">
+      <section class="hero">
+        <div class="hero-eyebrow">Verified Multi-Origin Rental Concierge · Zero-Leak Selective Disclosure</div>
+        <h1>Find your next home. Let AI handle the rest.</h1>
+        <p class="hero-sub">Your personal rental concierge, powered by trusted AI agents.</p>
 
-      <div class="section">
-        <h3>1–3. Peer Discovery, Identity &amp; Integrity</h3>
-        <div class="btn-row">
-          <button id="btn-verify-all" class="primary" type="button">Verify Trusted Peers</button>
-          <button id="btn-test-shady" class="danger" type="button">Test Shady Rentals</button>
+        <form id="home-search-form" class="search-bar">
+          <div class="field">
+            <label for="search-query">Natural-language search</label>
+            <input id="search-query" type="text" placeholder="e.g. Pet-friendly 2BR near waterfront or garden with utilities" />
+          </div>
+          <div class="field">
+            <label for="search-budget">Max monthly ($)</label>
+            <input id="search-budget" type="number" min="500" step="50" value="2800" />
+          </div>
+          <div class="field">
+            <label for="search-bedrooms">Bedrooms</label>
+            <select id="search-bedrooms">
+              <option value="any">Any</option>
+              <option value="1">1+ BR</option>
+              <option value="2" selected>2+ BR</option>
+              <option value="3">3+ BR</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="search-location">Location</label>
+            <select id="search-location">
+              <option value="all">All locations</option>
+              <option value="Harbor / Waterfront">Harbor / Waterfront</option>
+              <option value="Oakwood / Garden">Oakwood / Garden</option>
+            </select>
+          </div>
+          <label class="checkbox-pill">
+            <input id="search-pet" type="checkbox" checked />
+            <span>Pet-friendly</span>
+          </label>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+      </section>
+
+      <div class="home-grid">
+        <div>
+          <div class="section-header">
+            <div>
+              <h2>Recommended Apartments</h2>
+              <p>Ranked deterministically by total monthly &amp; move-in cost across verified landlords.</p>
+            </div>
+          </div>
+          <div id="home-recommendations" class="rec-list"></div>
         </div>
-        <div id="inspector-peers" aria-live="polite"></div>
+
+        <aside class="card concierge-card" aria-label="AI Concierge">
+          <div class="section-header" style="margin-bottom:0.25rem;">
+            <div>
+              <h2 style="font-size:1.2rem;">AI Rental Concierge</h2>
+              <p id="assistant-status" role="status" class="small">Connecting AI Concierge…</p>
+            </div>
+          </div>
+
+          <div class="preset-strip" aria-label="Demo scenario presets">
+            <button class="preset-chip" type="button" data-demo-scenario="find" data-demo-prompt="Find a two-bedroom apartment across both verified landlords.">1. Find 2BR</button>
+            <button class="preset-chip" type="button" data-demo-scenario="compare" data-demo-prompt="Compare Harbor Lofts and Oakwood Commons total monthly and move-in costs.">2. Compare Landlords</button>
+            <button class="preset-chip" type="button" data-demo-scenario="eligibility" data-demo-prompt="Verify my tenant eligibility via Attestor Vault using signed predicates only.">3. Verify Eligibility</button>
+            <button class="preset-chip" type="button" data-demo-scenario="shady" data-demo-prompt="Check Shady Rentals and verify the trust gate blocks it.">4. Block Shady Peer</button>
+            <button class="preset-chip" type="button" data-demo-scenario="book" data-demo-prompt="Request an apartment tour at Oakwood Commons for 2026-12-10 at 13:00.">5. Book Tour</button>
+          </div>
+
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+
+          <div class="timeline">
+            <div class="small" style="font-weight:600;margin-bottom:0.45rem;color:var(--muted);">Live Agent Execution Timeline</div>
+            <div id="concierge-timeline" class="timeline-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. DISCOVER APARTMENTS -->
+    <section id="panel-discover" class="view-panel" data-tab-panel="discover" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Discover Verified Apartments</h2>
+          <p>Real-time deterministic cost breakdown and eligibility matching across independent landlord origins.</p>
+        </div>
       </div>
 
-      <div class="section">
-        <h3>4. Selective Disclosure Firewall</h3>
-        <div class="disclosure-grid">
-          <div class="disclosure-row"><span>income_tier_3x</span><span class="shared">SHARED (Signed Predicate)</span></div>
-          <div class="disclosure-row"><span>employment_12m_plus</span><span class="shared">SHARED (Signed Predicate)</span></div>
-          <div class="disclosure-row"><span>clean_ledger</span><span class="shared">SHARED (Signed Predicate)</span></div>
-          <div class="disclosure-row"><span>Raw Bank Account / IBAN</span><span class="withheld">WITHHELD</span></div>
-          <div class="disclosure-row"><span>Exact Balance / SSN / PAN</span><span class="withheld">WITHHELD</span></div>
-          <div class="disclosure-row"><span>API Credentials</span><span class="withheld">WITHHELD</span></div>
+      <div class="toolbar card" style="padding:0.85rem 1rem;">
+        <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+          <label class="small"><strong>Sort by:</strong>
+            <select id="discover-sort" style="margin-left:0.35rem;padding:0.38rem 0.6rem;border-radius:6px;border:1px solid var(--border-strong);">
+              <option value="balanced">Best Match (Annualized)</option>
+              <option value="monthly_cost">Lowest Monthly Total</option>
+              <option value="move_in_cost">Lowest Move-In Cost</option>
+            </select>
+          </label>
+          <label class="checkbox-pill" style="padding:0.38rem 0.65rem;">
+            <input id="discover-utilities" type="checkbox" />
+            <span>Utilities included only</span>
+          </label>
+        </div>
+        <div style="display:flex;gap:0.4rem;">
+          <button id="btn-view-grid" class="btn btn-secondary btn-sm" type="button">Grid View</button>
+          <button id="btn-view-list" class="btn btn-secondary btn-sm" type="button">List View</button>
         </div>
       </div>
 
-      <div class="section">
-        <h3>5. Malicious Peer Detection &amp; Security Log</h3>
-        <div id="inspector-shady" aria-live="polite"></div>
-        <div id="inspector-events" aria-live="polite"></div>
+      <div id="discover-grid" class="marketplace-grid"></div>
+
+      <div class="card comparison-table-wrap">
+        <h3 style="margin-top:0;color:var(--forest);">Side-by-Side Cost Comparison</h3>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Base Rent</th>
+              <th>Utilities</th>
+              <th>Pet Rent</th>
+              <th>Est. Monthly</th>
+              <th>Deposit</th>
+              <th>Move-In Total</th>
+              <th>Annualized</th>
+            </tr>
+          </thead>
+          <tbody id="compare-tbody"></tbody>
+        </table>
       </div>
-    </aside>
+    </section>
 
-    <section class="pane" aria-label="Neuro SAN AI Assistant">
-      <h2>Neuro SAN AI Assistant</h2>
-
-      <div class="section">
-        <h3>Demo Presets</h3>
-        <div class="presets">
-          <button class="secondary" type="button" data-demo-prompt="Find a two-bedroom apartment across both verified landlords.">1. Find 2BR Apartment</button>
-          <button class="secondary" type="button" data-demo-prompt="Compare Harbor Lofts and Oakwood Commons total monthly and move-in costs.">2. Compare Verified Landlords</button>
-          <button class="secondary" type="button" data-demo-prompt="Verify my tenant eligibility via Attestor Vault using signed predicates only.">3. Verify Eligibility</button>
-          <button class="secondary" type="button" data-demo-prompt="Check Shady Rentals and verify the trust gate blocks it.">4. Detect Malicious Landlord</button>
-          <button class="secondary" type="button" data-demo-prompt="Request an apartment tour at Oakwood Commons for 2026-12-10 at 13:00.">5. Complete Tour Booking</button>
+    <!-- 3. TRUST CENTER -->
+    <section id="panel-trust" class="view-panel" data-tab-panel="trust" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Agent Trust Center</h2>
+          <p>Cryptographic ECDSA P-256 identity and SHA-256 network integrity verification across all five independent origins.</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button id="btn-verify-all" class="btn btn-primary" type="button">Verify Trusted Origins</button>
+          <button id="btn-test-shady" class="btn btn-danger" type="button">Test Adversarial Peer (Shady Rentals)</button>
         </div>
       </div>
 
-      <details class="settings-box">
-        <summary><strong>AI Model Settings (Zero-Key Demo Proxy / Mozilla Otari / BYOK)</strong></summary>
-        <label>Mode / Provider
-          <select id="model-mode">
-            <option value="demo_proxy">Zero-Key Demo Proxy (Cloudflare Worker)</option>
-            <option value="otari_us">Mozilla Otari (US: api.otari.ai)</option>
-            <option value="otari_eu">Mozilla Otari (EU: eu.api.otari.ai)</option>
-            <option value="otari_self">Mozilla Otari (Self-hosted: localhost:8000)</option>
-            <option value="byok_openrouter">BYOK: OpenRouter</option>
-            <option value="byok_gemini">BYOK: Gemini OpenAI-Compatible</option>
-            <option value="byok_groq">BYOK: Groq</option>
-            <option value="byok_openai">BYOK: OpenAI</option>
-            <option value="byok_ollama">BYOK: Local Ollama</option>
-          </select>
-        </label>
-        <label>Base URL <input id="model-base-url" type="text" value="https://leaseproof-llm-proxy.leaseproof-shubham.workers.dev/llm/v1" /></label>
-        <label>Model Name <input id="model-name" type="text" value="deepinfra:nvidia/nemotron-3.5-lightning-30b-a3b" /></label>
-        <label>API Key (localStorage only; leave blank for Demo Proxy) <input id="model-api-key" type="password" placeholder="Optional for Otari / BYOK" /></label>
-        <div class="btn-row" style="margin-top:0.65rem;">
-          <button id="btn-test-model" class="secondary" type="button">Test Connection</button>
-          <button id="btn-save-model" class="primary" type="button">Save Configuration</button>
-        </div>
-        <p id="model-settings-status" role="status"></p>
-      </details>
+      <div id="trust-topology" class="network-grid"></div>
+      <div id="trust-shady-box"></div>
 
-      <p id="assistant-status" role="status">Connecting assistant…</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--forest);">Security Verification Event Log</h3>
+        <div id="trust-events-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. PRIVACY CENTER -->
+    <section id="panel-privacy" class="view-panel" data-tab-panel="privacy" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Selective Disclosure Privacy Center</h2>
+          <p>Share cryptographically signed eligibility proofs with landlords while keeping raw financial records strictly on your side.</p>
         </div>
-        <div data-ns-slot="settings"></div>
+        <button id="btn-verify-claims" class="btn btn-teal" type="button">Verify Claims via Attestor Vault</button>
+      </div>
+
+      <div id="privacy-predicates" class="privacy-grid"></div>
+
+      <div class="split-cols">
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--forest);">Information Sharing Controls</h3>
+          <div class="kv-row"><span>Signed Eligibility Claims (3 predicates)</span><span class="badge badge-ok">SHARED</span></div>
+          <div class="kv-row"><span>Raw Bank Account Details</span><span class="badge badge-danger">WITHHELD</span></div>
+          <div class="kv-row"><span>IBAN &amp; Routing Numbers</span><span class="badge badge-danger">WITHHELD</span></div>
+          <div class="kv-row"><span>Exact Account Balances &amp; Salary</span><span class="badge badge-danger">WITHHELD</span></div>
+          <div class="kv-row"><span>SSN / Payment Card PAN</span><span class="badge badge-danger">WITHHELD</span></div>
+          <div class="kv-row"><span>AI Provider API Keys</span><span class="badge badge-danger">WITHHELD</span></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--forest);">Verification &amp; Disclosure History</h3>
+          <div id="privacy-history"></div>
+          <details style="margin-top:1rem;">
+            <summary class="small" style="cursor:pointer;font-weight:600;">Inspect Technical Signed Claims (JSON)</summary>
+            <pre id="privacy-raw-claims" style="background:var(--surface-soft);padding:0.75rem;border-radius:8px;overflow:auto;max-height:240px;font-size:0.76rem;margin-top:0.5rem;"></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY BOOKINGS -->
+    <section id="panel-bookings" class="view-panel" data-tab-panel="bookings" hidden>
+      <div class="section-header">
+        <div>
+          <h2>My Tour Bookings</h2>
+          <p>Irreversible tour requests require explicit confirmation and are bound to each verified landlord's origin.</p>
+        </div>
+      </div>
+      <div id="bookings-list"></div>
+    </section>
+
+    <!-- DEVELOPER MODE DRAWER -->
+    <section id="dev-drawer" class="dev-drawer" hidden aria-label="Developer Mode Diagnostics">
+      <div class="section-header">
+        <div>
+          <h2>Developer Mode &amp; Model Configuration</h2>
+          <p>Inspect Open Agentic Web artifacts, SHA-256 verification logs, and configure inference endpoints.</p>
+        </div>
+      </div>
+
+      <div class="dev-grid">
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--forest);">AI Model Configuration</h3>
+          <div class="field" style="margin-bottom:0.65rem;">
+            <label for="model-mode">Inference Mode</label>
+            <select id="model-mode">
+              <option value="demo_proxy">1. Zero-Key Demo Proxy (Cloudflare Worker)</option>
+              <option value="otari_us">2. Mozilla Otari (US: api.otari.ai)</option>
+              <option value="otari_eu">2. Mozilla Otari (EU: eu.api.otari.ai)</option>
+              <option value="otari_self">2. Mozilla Otari (Self-hosted: localhost:8000)</option>
+              <option value="byok_openrouter">3. BYOK: OpenRouter</option>
+              <option value="byok_gemini">3. BYOK: Gemini OpenAI-Compatible</option>
+              <option value="byok_groq">3. BYOK: Groq</option>
+              <option value="byok_openai">3. BYOK: OpenAI</option>
+              <option value="byok_ollama">3. BYOK: Local Ollama</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0.65rem;">
+            <label for="model-base-url">Endpoint Base URL</label>
+            <input id="model-base-url" type="text" value="https://leaseproof-llm-proxy.leaseproof-shubham.workers.dev/llm/v1" />
+          </div>
+          <div class="field" style="margin-bottom:0.65rem;">
+            <label for="model-name">Model Name</label>
+            <input id="model-name" type="text" value="deepinfra:nvidia/nemotron-3.5-lightning-30b-a3b" />
+          </div>
+          <div class="field" style="margin-bottom:0.85rem;">
+            <label for="model-api-key">API Key (Stored in localStorage only; never in URLs or logs)</label>
+            <input id="model-api-key" type="password" placeholder="Leave blank for Zero-Key Demo Proxy" />
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button id="btn-test-model" class="btn btn-secondary btn-sm" type="button">Test Connection</button>
+            <button id="btn-save-model" class="btn btn-primary btn-sm" type="button">Save Configuration</button>
+          </div>
+          <p id="model-settings-status" class="small muted" role="status" style="margin-top:0.5rem;"></p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--forest);">Site Action &amp; Security Log</h3>
+          <div id="dev-action-logs" style="max-height:290px;overflow:auto;"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--forest);">agent-manifest.json</h3>
+          <pre id="dev-manifest-json" style="background:var(--surface-soft);padding:0.75rem;border-radius:8px;overflow:auto;max-height:260px;font-size:0.76rem;"></pre>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--forest);">renter_desk.network.json</h3>
+          <pre id="dev-network-json" style="background:var(--surface-soft);padding:0.75rem;border-radius:8px;overflow:auto;max-height:260px;font-size:0.76rem;"></pre>
+        </div>
       </div>
     </section>
   </main>
+
+  <!-- Property Details Dialog -->
+  <dialog id="property-details-dialog" class="lp-modal" aria-labelledby="details-title">
+    <h2 id="details-title" style="margin-top:0;color:var(--forest);"></h2>
+    <div id="details-body"></div>
+    <div style="margin-top:1.25rem;display:flex;justify-content:flex-end;">
+      <button id="btn-close-details" class="btn btn-secondary" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Irreversible Tour Booking Confirmation Dialog -->
+  <dialog id="tour-booking-dialog" class="lp-modal" aria-labelledby="booking-dialog-title">
+    <h2 id="booking-dialog-title" style="margin-top:0;color:var(--forest);">Confirm Apartment Tour</h2>
+    <p class="small muted">Irreversible booking action. Confirming issues a deterministic receipt bound to the landlord origin below.</p>
+    <div class="kv-row"><span>Property</span><strong id="booking-property-label"></strong></div>
+    <div class="kv-row"><span>Landlord Origin</span><code id="booking-origin-label"></code></div>
+    <form id="tour-booking-form" style="margin-top:0.9rem;display:grid;gap:0.75rem;">
+      <div class="field">
+        <label for="booking-visitor-name">Your Full Name</label>
+        <input id="booking-visitor-name" type="text" required value="Alex Rivera" />
+      </div>
+      <div class="field">
+        <label for="booking-date">Tour Date</label>
+        <input id="booking-date" type="date" required value="2026-12-15" />
+      </div>
+      <div class="field">
+        <label for="booking-slot">Available Slot</label>
+        <select id="booking-slot"></select>
+      </div>
+      <p id="booking-error" class="small" style="color:var(--danger);margin:0;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+        <button id="btn-cancel-booking" class="btn btn-secondary" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Confirm Irreversible Tour</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
