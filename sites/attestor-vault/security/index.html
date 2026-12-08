@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security &amp; Privacy — Attestor Vault</title>
+  <meta name="description" content="Attestor Vault security model: ECDSA P-256 signatures, browser-side cryptography, selective disclosure, PII protection." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f1e3d'/><rect x='28' y='42' width='44' height='30' rx='6' fill='%232563eb'/><path d='M40 42v-8a10 10 0 0 1 20 0v8' stroke='%23fff' stroke-width='6' fill='none'/></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge blue">Trust Center</span>
+      <h1 style="margin-top:12px">Security &amp; privacy</h1>
+      <p>How Attestor Vault proves eligibility while keeping your financial life private.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="grid cols-3">
+        <div class="card"><h3>ECDSA P-256 signatures</h3><p class="muted">Every claim is signed with an ECDSA P-256 key using WebCrypto. Verifiers check the signature against our published JWK — forgery is computationally infeasible.</p></div>
+        <div class="card"><h3>Browser-side cryptography</h3><p class="muted">Keys are generated and used entirely in the browser via the Web Crypto API. Private key material never touches a server — there is no server.</p></div>
+        <div class="card"><h3>Selective disclosure</h3><p class="muted">Claims carry only boolean predicate results. The issuer evaluates sensitive data internally and emits pass/fail — the sensitive inputs are structurally absent from the output.</p></div>
+        <div class="card"><h3>Raw PII protection</h3><p class="muted">A PII firewall inspects every outbound payload for account numbers, IBANs, SSNs, balances, and API keys — and fails closed on any match.</p></div>
+        <div class="card"><h3>Claim expiration</h3><p class="muted">Claims expire after one hour and include a random nonce. Stale or replayed claims fail verification deterministically.</p></div>
+        <div class="card"><h3>Verification limitations</h3><p class="muted">This is a <strong>mock issuer</strong> using deterministic demo fixtures. It does not connect to real banks, employers, credit bureaus, or government identity providers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>For developers</h2>
+      <p class="muted">The technical details, expanded.</p>
+      <div class="grid cols-2" style="margin-top:26px">
+        <details class="card" open>
+          <summary style="cursor:pointer;font-weight:800;color:var(--navy);font-size:1.05rem">Claim structure</summary>
+          <pre class="mono" style="margin-top:14px;background:#f8fafc;border:1px solid var(--line);padding:16px;border-radius:10px;overflow:auto;font-size:.78rem">{
+  "version": 1,
+  "predicate": "income_tier_3x",
+  "value": true,
+  "tier": "tier_3x_plus",        // optional
+  "subjectId": "tenant-demo-001",
+  "issuer": { "id", "name", "origin" },
+  "issuedAt": "ISO-8601",
+  "expiresAt": "ISO-8601",       // issuedAt + 1h
+  "nonce": "base64url-random",
+  "signature": "base64url-ECDSA-P256-SHA256"
+}</pre>
+          <p class="muted">The signature covers the canonical JSON of every field except <code>signature</code> itself.</p>
+        </details>
+        <details class="card">
+          <summary style="cursor:pointer;font-weight:800;color:var(--navy);font-size:1.05rem">Issuer &amp; verifier roles</summary>
+          <p class="muted" style="margin-top:12px"><strong>Issuer</strong> (Attestor Vault): holds the private key, evaluates private fixtures, emits signed claims.</p>
+          <p class="muted"><strong>Verifier</strong> (landlord origin / renter desk): holds only the public JWK, verifies signatures and expiry locally, never contacts the issuer.</p>
+          <p class="muted">Trust is anchored by the <code>.well-known/agent-facts.json</code> signed identity plus SHA-256 digests of the manifest and network files.</p>
+        </details>
+        <details class="card">
+          <summary style="cursor:pointer;font-weight:800;color:var(--navy);font-size:1.05rem">Verification workflow</summary>
+          <ol class="timeline">
+            <li>Verifier fetches issuer info (<code>get_issuer_info</code>) → public JWK + supported predicates.</li>
+            <li>Verifier requests claims (<code>issue_predicates</code>) with a target rent.</li>
+            <li>Each claim is checked: signature valid? not expired? value true? issuer trusted?</li>
+            <li>Any failure → fail closed. No claim is trusted on inconclusive results.</li>
+          </ol>
+        </details>
+        <details class="card">
+          <summary style="cursor:pointer;font-weight:800;color:var(--navy);font-size:1.05rem">Security model &amp; limits</summary>
+          <ul class="timeline">
+            <li>Deterministic demo data — not connected to real financial institutions.</li>
+            <li>Keys are ephemeral per page load in this demo; production issuers would use HSM-backed keys.</li>
+            <li>Claims prove the predicate result only — they are not identity documents or income statements.</li>
+            <li>Replay protection via nonce + short TTL; revocation is out of scope for the demo.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer"></div>
+  <script type="module">
+    import { mountChrome } from "/assets/site-ui.js";
+    mountChrome();
+  </script>
+  <script type="module" src="/script.js"></script>
+  <script type="module" src="/site.js"></script>
+</body>
+</html>

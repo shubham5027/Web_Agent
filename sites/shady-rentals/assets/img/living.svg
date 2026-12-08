@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Modern apartment living room">
+  <defs>
+    <linearGradient id="sly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fa"/><stop offset="1" stop-color="#d5e2ef"/></linearGradient>
+    <linearGradient id="sfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c8a8"/><stop offset="1" stop-color="#b39a76"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sly)"/>
+  <rect y="430" width="800" height="170" fill="url(#sfl)"/>
+  <g stroke="#a88a64" stroke-width="4" opacity=".4"><line x1="0" y1="480" x2="800" y2="480"/><line x1="0" y1="540" x2="800" y2="540"/></g>
+  <rect x="80" y="110" width="300" height="220" fill="#fff" stroke="#b9c9d8" stroke-width="10"/>
+  <g stroke="#9db4c8" stroke-width="6"><line x1="230" y1="110" x2="230" y2="330"/><line x1="80" y1="220" x2="380" y2="220"/></g>
+  <rect x="470" y="250" width="230" height="90" rx="18" fill="#3a5a80"/>
+  <rect x="470" y="200" width="230" height="56" rx="18" fill="#4a6b96"/>
+  <rect x="500" y="215" width="90" height="28" rx="10" fill="#dbe7f3"/>
+  <rect x="90" y="350" width="190" height="80" rx="10" fill="#e8eef5"/>
+  <rect x="310" y="350" width="60" height="120" rx="8" fill="#7a5c3a"/>
+  <rect x="40" y="80" width="24" height="350" fill="#35547a"/><rect x="356" y="80" width="24" height="350" fill="#35547a"/>
+</svg>

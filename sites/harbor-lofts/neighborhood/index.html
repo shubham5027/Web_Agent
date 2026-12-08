@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neighborhood — Harbor Lofts</title>
+  <meta name="description" content="Life around Harbor Lofts: dining, shopping, transit, parks, healthcare, and entertainment in the Harbor District." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b2845'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='Georgia'>H</text></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge gold">Location</span>
+      <h1 style="margin-top:12px">The Harbor District</h1>
+      <p>A working waterfront turned residential village — every amenity of city living within a ten-minute walk.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <img src="/assets/img/map.svg" alt="Illustrative map of the Harbor District" style="border-radius:18px;border:1px solid var(--line);margin-bottom:44px" />
+      <div class="grid cols-3">
+        <div class="card"><h3>Restaurants &amp; cafés</h3><p class="muted">Pier Market food hall (14 vendors), two seafood houses, a natural-wine bar, and coffee roasters on every corner. Illustrative demo guide — verify current hours before visiting.</p></div>
+        <div class="card"><h3>Shopping</h3><p class="muted">Boutique grocers, a farmers market (Saturdays), bookstores, and the Cannery Row retail row five minutes away.</p></div>
+        <div class="card"><h3>Public transportation</h3><p class="muted">Harbor Ferry terminal (4-min walk), light-rail station (6-min walk), and three bus lines at the district hub.</p></div>
+        <div class="card"><h3>Parks &amp; green space</h3><p class="muted">Harbor Park boardwalk, a community garden, and the gull-sanctuary overlook — all within a 10-minute walk.</p></div>
+        <div class="card"><h3>Healthcare</h3><p class="muted">Harborview Clinic (primary care), a 24-hour urgent care, and a dental group on Pierfront Way.</p></div>
+        <div class="card"><h3>Entertainment</h3><p class="muted">Open-air cinema nights in summer, ferry-boat tours, marina events, and a small live-music venue on Anchor Lane.</p></div>
+      </div>
+      <p class="demo-note" style="margin-top:26px">All neighborhood listings are illustrative demo content for the LeaseProof challenge and do not represent verified real-world businesses.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Walkability score: 92/100</h2>
+          <p class="muted">Most residents go car-free on weekends. The ferry reaches downtown in 11 minutes; light rail reaches the airport in 34.</p>
+        </div>
+        <div class="card">
+          <h3>Questions about the area?</h3>
+          <p class="muted">Our leasing team lives in the district and can give you the honest version — including which streets flood in big storms.</p>
+          <a class="btn teal" href="/contact/">Ask the leasing team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+  <script type="module">
+    import { mountChrome } from "/assets/site-ui.js";
+    mountChrome();
+  </script>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

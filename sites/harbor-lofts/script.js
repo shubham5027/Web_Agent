@@ -1,31 +1,14 @@
 import { evaluateEligibility } from "./shared/core/eligibility.js";
 import { createBookingReceipt, validateTourDate, validateTourSlot } from "./shared/core/booking.js";
+import { CATALOG, VERIFIED_LISTINGS } from "./catalog.js";
 
-const LISTINGS = [
-  {
-    id: "harbor-2br",
-    name: "2BR Harbor View",
-    address: "420 Pierfront Way, Unit 6B",
-    bedrooms: 2,
-    bathrooms: 2,
-    sqft: 1080,
-    monthlyRent: 2400,
-    securityDeposit: 2400,
-    utilitiesIncluded: false,
-    estimatedUtilities: 180,
-    utilityNotes: "Water & trash included; tenant pays electric & fiber internet (~$180/mo).",
-    applicationFee: 50,
-    petPolicy: {
-      allowed: true,
-      maxPets: 2,
-      monthlyPetRent: 50,
-      petDeposit: 300,
-      notes: "Dogs & cats up to 50 lbs allowed.",
-    },
-    availableSlots: ["10:00", "14:00", "16:30"],
-    requiredPredicates: ["income_tier_3x", "employment_12m_plus", "clean_ledger"],
-  },
-];
+// Agent-facing inventory is the verified subset only; the full demo
+// catalog powers the human-facing website UI.
+const LISTINGS = VERIFIED_LISTINGS;
+export { LISTINGS, CATALOG };
+
+const lookup = (id, fallback = "harbor-2br") =>
+  CATALOG.find((l) => l.id === (id || fallback)) || null;
 
 class HarborLoftsPage {
   constructor() {
@@ -48,7 +31,7 @@ class HarborLoftsPage {
   }
 
   checkEligibility({ propertyId = "harbor-2br", predicates = {} } = {}) {
-    const listing = LISTINGS.find((l) => l.id === propertyId);
+    const listing = lookup(propertyId);
     if (!listing) {
       return { ok: false, reason: `Unknown propertyId: ${propertyId}` };
     }
@@ -66,7 +49,7 @@ class HarborLoftsPage {
   }
 
   checkTour({ propertyId = "harbor-2br", date, slot, visitorName } = {}) {
-    const listing = LISTINGS.find((l) => l.id === propertyId);
+    const listing = lookup(propertyId);
     if (!listing) {
       return { ok: false, reason: `Unknown propertyId: ${propertyId}` };
     }
@@ -89,7 +72,7 @@ class HarborLoftsPage {
   }
 
   requestTour(args = {}) {
-    const listing = LISTINGS.find((l) => l.id === (args.propertyId || "harbor-2br"));
+    const listing = lookup(args.propertyId);
     if (!listing) {
       return { ok: false, reason: `Unknown propertyId: ${args.propertyId}` };
     }
@@ -137,12 +120,29 @@ if (typeof window !== "undefined") {
     App.page.renderBookings();
     const form = document.querySelector("#tour-form");
     const status = document.querySelector("#tour-form-status");
+    const propertySelect = document.querySelector("#tour-property");
+    if (propertySelect) {
+      propertySelect.innerHTML = CATALOG.map(
+        (l) => `<option value="${l.id}">${l.name} — $${l.monthlyRent.toLocaleString()}/mo</option>`
+      ).join("");
+      const syncSlots = () => {
+        const listing = CATALOG.find((l) => l.id === propertySelect.value);
+        const slotSelect = document.querySelector("#tour-slot");
+        if (listing && slotSelect) {
+          slotSelect.innerHTML = listing.availableSlots
+            .map((s) => `<option value="${s}">${s}</option>`)
+            .join("");
+        }
+      };
+      propertySelect.addEventListener("change", syncSlots);
+      syncSlots();
+    }
     if (form) {
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         const data = new FormData(form);
         const res = App.page.requestTour({
-          propertyId: "harbor-2br",
+          propertyId: data.get("propertyId") || propertySelect?.value || "harbor-2br",
           visitorName: data.get("visitorName"),
           date: data.get("date"),
           slot: data.get("slot"),

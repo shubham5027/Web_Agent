@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apartment — Oakwood Commons</title>
+  <meta name="description" content="Oakwood Commons apartment details, pricing, and tour scheduling." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23174b35'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='Georgia'>O</text></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap" id="crumb"></div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap" id="detail"></div>
+  </section>
+
+  <div data-footer></div>
+  <script type="module">
+    import { mountChrome, LISTINGS, findListing, money, esc } from "/assets/site-ui.js";
+    mountChrome();
+
+    const l = findListing(new URLSearchParams(location.search).get("id"));
+    const root = document.getElementById("detail");
+    const crumb = document.getElementById("crumb");
+
+    if (!l) {
+      crumb.innerHTML = `<h1>Apartment not found</h1><p><a href="/apartments/">← Back to apartments</a></p>`;
+      root.innerHTML = `<div class="card empty-state"><h3>We couldn't find that apartment</h3><p>The link may be outdated.</p><a class="btn moss" href="/apartments/">Browse all apartments</a></div>`;
+    } else {
+      document.title = `${l.name} — Oakwood Commons`;
+      const petRent = l.petPolicy?.allowed ? (l.petPolicy.monthlyPetRent || 0) : 0;
+      const totalMonthly = l.monthlyRent + petRent;
+      const moveIn = l.monthlyRent + l.securityDeposit + (l.petPolicy?.allowed ? l.petPolicy.petDeposit : 0) + (l.applicationFee || 0);
+      const imgs = l.images.length > 1 ? l.images : [l.images[0], l.images[0], l.images[0]];
+      const [main, ...rest] = imgs;
+      crumb.innerHTML = `
+        <p class="muted" style="margin-bottom:8px"><a href="/apartments/">Apartments</a> / ${esc(l.neighborhood)} / ${esc(l.name)}</p>
+        <h1>${esc(l.name)}</h1>
+        <p>${esc(l.address)} · ${esc(l.floor)} · <span class="badge ${l.availability === "available_now" ? "green" : "clay"}">${esc(l.availability)}</span> ${l.agentVerified ? '<span class="badge">Agent-verified listing</span>' : ""}</p>`;
+
+      root.innerHTML = `
+      <div class="gallery">
+        <figure><img src="${main}" alt="${esc(l.name)} — primary photo" /></figure>
+        ${rest.slice(0, 3).map((src) => `<figure><img src="${src}" alt="${esc(l.name)} — additional view" loading="lazy" /></figure>`).join("")}
+      </div>
+
+      <div class="split">
+        <div>
+          <div class="spec-grid" style="margin-bottom:28px">
+            <div class="spec"><b>${l.bedrooms === 0 ? "Studio" : l.bedrooms}</b><span>Bedrooms</span></div>
+            <div class="spec"><b>${l.bathrooms}</b><span>Bathrooms</span></div>
+            <div class="spec"><b>${l.sqft.toLocaleString()}</b><span>Sq ft</span></div>
+            <div class="spec"><b>${esc(l.floor)}</b><span>Level</span></div>
+          </div>
+
+          <div class="card" style="margin-bottom:24px">
+            <h3>About this apartment</h3>
+            <p>${esc(l.description)}</p>
+            <p class="muted"><strong>Floor plan:</strong> ${esc(l.floorPlan.layout)}</p>
+          </div>
+
+          <div class="card" style="margin-bottom:24px">
+            <h3>Amenities</h3>
+            <ul class="amenity-list" style="list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+              ${l.amenities.map((a) => `<li style="padding:10px 14px;background:#e4efdc;border-radius:10px;font-size:.92rem;font-weight:600;color:var(--pine-2)">${esc(a)}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>Pet policy</h3>
+              <p>${l.petPolicy.allowed
+                ? `${l.petPolicy.maxPets} pet${l.petPolicy.maxPets > 1 ? "s" : ""} max · ${money(l.petPolicy.monthlyPetRent)}/mo pet rent · ${money(l.petPolicy.petDeposit)} deposit. ${esc(l.petPolicy.notes)}`
+                : "No pets permitted in this unit."}</p>
+            </div>
+            <div class="card">
+              <h3>Utilities</h3>
+              <p>${l.utilitiesIncluded ? "All utilities included in rent — electric, gas, water, trash, and gigabit fiber." : esc(l.utilityNotes)}</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:24px">
+            <h3>Eligibility</h3>
+            <p class="muted">Applicants verify income tier (3× rent), 12+ months employment, and a clean ledger using cryptographically signed predicates. Raw bank details are never shared with Oakwood Commons.</p>
+            <a class="btn btn-sm ghost-dark" href="/contact/">How verification works →</a>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card" style="position:sticky;top:88px">
+            <span class="badge ${l.availability === "available_now" ? "green" : "clay"}">${esc(l.availability)}</span>
+            <h2 style="margin-top:12px">${money(l.monthlyRent)}<span class="muted" style="font-size:1rem;font-weight:400">/month</span></h2>
+            <p class="badge green" style="margin-bottom:14px">Utilities included</p>
+            <table class="cost-table">
+              <tr><td>Monthly rent (all utilities)</td><td>${money(l.monthlyRent)}</td></tr>
+              <tr><td>Pet rent (if applicable)</td><td>${petRent ? `~${money(petRent)}` : "—"}</td></tr>
+              <tr class="total"><td>Est. monthly total</td><td>${money(totalMonthly)}</td></tr>
+            </table>
+            <h3 style="margin-top:22px">Move-in estimate</h3>
+            <table class="cost-table">
+              <tr><td>First month rent</td><td>${money(l.monthlyRent)}</td></tr>
+              <tr><td>Security deposit</td><td>${money(l.securityDeposit)}</td></tr>
+              <tr><td>Pet deposit</td><td>${l.petPolicy.allowed ? money(l.petPolicy.petDeposit) : "—"}</td></tr>
+              <tr><td>Application fee</td><td>${money(l.applicationFee || 0)}</td></tr>
+              <tr class="total"><td>Total due at move-in</td><td>${money(moveIn)}</td></tr>
+            </table>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:22px">
+              <a class="btn clay" href="/tour/?id=${encodeURIComponent(l.id)}">Schedule a tour</a>
+              <a class="btn ghost-dark" href="/contact/?topic=apply">Ask about this unit</a>
+            </div>
+            <p class="muted" style="font-size:.8rem;margin-top:14px">Demo pricing for illustration. Eligibility is verified via signed predicates only.</p>
+          </div>
+        </aside>
+      </div>`;
+    }
+  </script>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verification Dashboard — Attestor Vault</title>
+  <meta name="description" content="Attestor Vault demo verification dashboard — issuer info, signed claims, and verification history." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f1e3d'/><rect x='28' y='42' width='44' height='30' rx='6' fill='%232563eb'/><path d='M40 42v-8a10 10 0 0 1 20 0v8' stroke='%23fff' stroke-width='6' fill='none'/></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge blue">Demo Dashboard</span>
+      <h1 style="margin-top:12px">Verification overview</h1>
+      <p>Live view of the mock issuer: supported predicates, public key, and freshly signed claims verified in-browser.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="grid cols-4" id="stats" style="margin-bottom:30px"></div>
+
+      <div class="split" style="margin-bottom:40px">
+        <div class="card" id="issuer-card">
+          <h3>Issuer</h3>
+          <p class="muted" id="issuer-meta">Loading…</p>
+          <details>
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">Public key (JWK)</summary>
+            <pre class="mono" id="issuer-jwk" style="margin-top:10px;background:#f8fafc;border:1px solid var(--line);padding:14px;border-radius:10px;overflow:auto;font-size:.78rem"></pre>
+          </details>
+        </div>
+        <div class="card">
+          <h3>Issue claims</h3>
+          <p class="muted">Choose a target rent; the issuer evaluates the deterministic demo tenant and returns three signed predicates.</p>
+          <div class="form-grid">
+            <div><label for="d-rent">Target monthly rent</label><input id="d-rent" type="number" min="100" step="50" value="2400" /></div>
+            <div><label for="d-subject">Subject ID</label><input id="d-subject" type="text" value="tenant-demo-001" readonly /></div>
+          </div>
+          <button class="btn teal" id="issue-btn" type="button" style="margin-top:18px">Issue &amp; verify claims</button>
+          <p class="form-status" id="issue-status" role="status"></p>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom:18px">Signed claims</h2>
+      <div class="grid cols-1" id="claims" style="gap:20px">
+        <div class="empty-state card"><h3>No claims yet</h3><p>Issue claims above to see live ECDSA P-256 signatures verified in your browser.</p></div>
+      </div>
+
+      <h2 style="margin:44px 0 18px">What the issuer withholds</h2>
+      <div class="card">
+        <p class="muted">The following fields exist in the issuer's private fixture but are <strong>never</strong> serialized into claims or transmitted cross-origin:</p>
+        <p><code>annualIncome</code> · <code>monthlyIncome</code> · <code>exactBalance</code> · <code>iban</code> · <code>accountNumber</code> · <code>ssn</code> · <code>apiKeys</code></p>
+        <p class="callout ok" style="margin-top:14px">The <code>withheld</code> list is returned alongside every issuance so verifiers can audit exactly what was kept private.</p>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer"></div>
+  <script type="module">
+    import { mountChrome, esc, claimCard, issueForRent, fmtDate } from "/assets/site-ui.js";
+    import { App } from "/script.js";
+    mountChrome();
+
+    // Load issuer info
+    const info = await App.page.getIssuerInfo();
+    document.getElementById("issuer-meta").innerHTML = `
+      <strong>${esc(info.issuer.name)}</strong><br/>
+      ID: <span class="mono">${esc(info.issuer.id)}</span><br/>
+      Origin: <span class="mono">${esc(info.issuer.origin)}</span><br/>
+      Predicates: ${info.supportedPredicates.map((p) => `<code>${esc(p)}</code>`).join(" ")}`;
+    document.getElementById("issuer-jwk").textContent = JSON.stringify(info.publicKeyJwk, null, 2);
+    document.getElementById("stats").innerHTML = `
+      <div class="stat"><b>${info.supportedPredicates.length}</b><span>Predicates</span></div>
+      <div class="stat"><b>P-256</b><span>Signature scheme</span></div>
+      <div class="stat"><b>1h</b><span>Claim TTL</span></div>
+      <div class="stat"><b>0</b><span>Raw PII fields exposed</span></div>`;
+
+    document.getElementById("issue-btn").addEventListener("click", async () => {
+      const status = document.getElementById("issue-status");
+      const out = document.getElementById("claims");
+      status.className = "form-status"; status.textContent = "Issuing…";
+      const rent = Number(document.getElementById("d-rent").value);
+      const res = await issueForRent(Number.isFinite(rent) && rent > 0 ? rent : 2400);
+      if (!res.ok) { status.className = "form-status err"; status.textContent = res.reason; return; }
+      status.className = "form-status ok"; status.textContent = `Issued ${res.claims.length} claims — verifying signatures…`;
+      out.innerHTML = "";
+      for (const claim of res.claims) {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = await claimCard(claim, res.publicKeyJwk, res.issuer.id);
+        out.appendChild(wrap.firstElementChild);
+      }
+      status.textContent = `All ${res.claims.length} claims verified against the issuer public key.`;
+      window.dispatchEvent(new CustomEvent("av:claims-issued", { detail: { claims: res.claims } }));
+    });
+  </script>
+  <script type="module" src="/site.js"></script>
+</body>
+</html>

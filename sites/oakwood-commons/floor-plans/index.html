@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Floor Plans — Oakwood Commons</title>
+  <meta name="description" content="Oakwood Commons floor plans: studio, one, two, and three bedroom garden apartments with square footage and rent." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23174b35'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='Georgia'>O</text></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge">Layouts</span>
+      <h1 style="margin-top:12px">Floor plans</h1>
+      <p>Four layouts, all with included utilities and garden access. Diagrams are illustrative — exact dimensions vary slightly by building.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap grid cols-2" id="plans"></div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="card" style="max-width:760px;margin:0 auto;text-align:center">
+        <h2>Not sure which plan fits?</h2>
+        <p class="muted">Tour two or three layouts in one visit — most residents narrow it down in a single afternoon.</p>
+        <a class="btn clay" href="/tour/">Book a tour</a>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+  <script type="module">
+    import { mountChrome, LISTINGS, money, esc } from "/assets/site-ui.js";
+    mountChrome();
+
+    // Illustrative SVG floor-plan diagrams (rooms labeled, not to scale)
+    const W = "#8a5a33", F = "#fdf8ec", R = "#7fae6d";
+    const room = (x, y, w, h, label) =>
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${F}" stroke="${W}" stroke-width="5"/>` +
+      `<text x="${x + w / 2}" y="${y + h / 2 + 6}" text-anchor="middle" font-family="Inter,system-ui" font-size="15" fill="#4c6b3a" font-weight="700">${label}</text>`;
+    const door = (x, y, horiz = true) =>
+      horiz ? `<line x1="${x}" y1="${y}" x2="${x + 46}" y2="${y}" stroke="${R}" stroke-width="7" stroke-linecap="round"/>` : `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 46}" stroke="${R}" stroke-width="7" stroke-linecap="round"/>`;
+
+    const DIAGRAMS = {
+      studio: `<svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio floor plan">
+        <rect x="20" y="20" width="380" height="280" fill="none" stroke="${W}" stroke-width="6"/>
+        ${room(20, 20, 240, 190, "Living / Sleeping")}${room(260, 20, 140, 120, "Kitchen")}${room(260, 150, 140, 150, "Bath")}
+        ${door(240, 110)}${door(260, 250, false)}<text x="30" y="310" font-family="Inter" font-size="12" fill="#6b8a5a">Murphy bed wall · patio door</text></svg>`,
+      "1br": `<svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One bedroom floor plan">
+        <rect x="20" y="20" width="380" height="280" fill="none" stroke="${W}" stroke-width="6"/>
+        ${room(20, 20, 230, 170, "Living Room")}${room(20, 200, 230, 100, "Bedroom")}${room(260, 20, 140, 130, "Kitchen")}${room(260, 160, 140, 140, "Bath")}
+        ${door(240, 100)}${door(240, 240)}${door(260, 280, false)}<text x="30" y="310" font-family="Inter" font-size="12" fill="#6b8a5a">Separate living · garden view</text></svg>`,
+      "2br": `<svg viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bedroom floor plan">
+        <rect x="20" y="20" width="420" height="300" fill="none" stroke="${W}" stroke-width="6"/>
+        ${room(20, 20, 250, 140, "Living / Dining")}${room(20, 170, 120, 150, "Bedroom 1")}${room(150, 170, 120, 150, "Bedroom 2")}${room(280, 20, 160, 130, "Kitchen")}${room(280, 160, 160, 160, "Bath")}
+        ${door(250, 80)}${door(140, 240)}${door(270, 240)}${door(280, 300, false)}<text x="30" y="330" font-family="Inter" font-size="12" fill="#6b8a5a">Hall bath + ensuite available in select units</text></svg>`,
+      "3br": `<svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three bedroom floor plan">
+        <rect x="20" y="20" width="480" height="320" fill="none" stroke="${W}" stroke-width="6"/>
+        ${room(20, 20, 280, 140, "Great Room")}${room(20, 170, 140, 170, "Bedroom 1")}${room(170, 170, 130, 170, "Bedroom 2")}${room(310, 20, 190, 120, "Kitchen")}${room(310, 150, 90, 190, "Bath")}${room(410, 150, 90, 190, "Bedroom 3")}
+        ${door(280, 80)}${door(160, 250)}${door(300, 250)}${door(400, 250)}${door(310, 330, false)}<text x="30" y="350" font-family="Inter" font-size="12" fill="#6b8a5a">Family layout · mudroom entry</text></svg>`,
+    };
+
+    // Aggregate catalog by bedroom count for representative rent/size
+    const groups = { studio: { beds: 0, label: "Studio" }, "1br": { beds: 1, label: "1 Bedroom" }, "2br": { beds: 2, label: "2 Bedroom" }, "3br": { beds: 3, label: "3 Bedroom" } };
+    const keyOf = { studio: "studio", "1br": "1br", "2br": "2br", "3br": "3br" };
+    const bedsOf = (l) => (l.bedrooms === 0 ? "studio" : l.bedrooms >= 3 ? "3br" : `${l.bedrooms}br`);
+
+    const cards = Object.entries(groups).map(([key, g]) => {
+      const units = LISTINGS.filter((l) => bedsOf(l) === key);
+      const cheapest = units.slice().sort((a, b) => a.monthlyRent - b.monthlyRent)[0];
+      const avgSqft = Math.round(units.reduce((s, l) => s + l.sqft, 0) / units.length);
+      const baths = [...new Set(units.map((l) => l.bathrooms))].join(" / ");
+      return `
+      <article class="fp-card">
+        <div class="fp-diagram">${DIAGRAMS[key]}</div>
+        <div style="padding:22px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+            <h3 style="margin:0">${g.label}</h3>
+            <span class="badge clay">from ${money(cheapest.monthlyRent)}/mo</span>
+          </div>
+          <p class="muted" style="font-size:.92rem;margin-top:8px">
+            ${units.length} layouts · ${avgSqft.toLocaleString()} sq ft avg · baths ${baths} · all utilities included
+          </p>
+          <p class="muted" style="font-size:.9rem">${esc(cheapest.floorPlan?.layout || "")}</p>
+          <a class="btn moss btn-sm" href="/apartments/?beds=${g.beds === 0 ? 0 : g.beds}">View ${units.length} units →</a>
+        </div>
+      </article>`;
+    });
+    document.getElementById("plans").innerHTML = cards.join("");
+  </script>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Illustrative Harbor District neighborhood map">
+  <defs>
+    <linearGradient id="mwater" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e7d99"/><stop offset="1" stop-color="#57a7bd"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="#eef4f6"/>
+  <path d="M0 120 Q200 80 420 130 T800 110 L800 0 L0 0 Z" fill="url(#mwater)"/>
+  <path d="M0 470 Q260 430 520 480 T800 460 L800 600 L0 600 Z" fill="#cfe8dd"/>
+  <g stroke="#ffffff" stroke-width="14" fill="none">
+    <path d="M60 300 H740"/><path d="M120 180 V560"/><path d="M420 160 V580"/><path d="M640 200 V560"/>
+  </g>
+  <g stroke="#f4a259" stroke-width="8" fill="none" stroke-dasharray="18 14">
+    <path d="M60 380 H740"/>
+  </g>
+  <g font-family="Inter,system-ui,sans-serif" font-size="20" fill="#12395c" font-weight="700">
+    <text x="150" y="340">Pier Market</text>
+    <text x="450" y="250">Harbor District</text>
+    <text x="180" y="540">Harbor Park</text>
+    <text x="560" y="530">Marina Walk</text>
+    <text x="660" y="330">Transit Hub</text>
+  </g>
+  <g>
+    <circle cx="300" cy="420" r="14" fill="#2f6d8f"/><circle cx="560" cy="320" r="14" fill="#b64a3c"/><circle cx="200" cy="220" r="14" fill="#3d8a5f"/>
+    <circle cx="660" cy="430" r="14" fill="#8a6fb8"/>
+  </g>
+  <text x="700" y="590" font-family="Inter,system-ui,sans-serif" font-size="14" fill="#5b7a8c">Illustrative demo map — not to scale.</text>
+</svg>

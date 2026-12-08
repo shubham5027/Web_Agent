@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Illustrative rental neighborhood map">
+  <rect width="800" height="600" fill="#eef4fa"/>
+  <path d="M0 140 Q200 100 420 150 T800 130 L800 0 L0 0 Z" fill="#b9d0e6"/>
+  <path d="M0 480 Q260 440 520 490 T800 470 L800 600 L0 600 Z" fill="#d5e7f5"/>
+  <g stroke="#ffffff" stroke-width="14" fill="none"><path d="M40 300 H760"/><path d="M180 160 V560"/><path d="M440 170 V580"/><path d="M620 190 V560"/></g>
+  <g stroke="#4a6b96" stroke-width="8" fill="none" stroke-dasharray="18 14"><path d="M40 390 H760"/></g>
+  <g font-family="Inter,system-ui,sans-serif" font-size="20" fill="#2f4a6e" font-weight="700">
+    <text x="200" y="345">Central Market</text>
+    <text x="480" y="250">Rental District</text>
+    <text x="200" y="540">Riverside Park</text>
+    <text x="540" y="540">Transit Center</text>
+    <text x="660" y="330">University</text>
+  </g>
+  <g><circle cx="320" cy="430" r="14" fill="#3a5a80"/><circle cx="560" cy="330" r="14" fill="#b64a3c"/><circle cx="220" cy="230" r="14" fill="#3d8a5f"/><circle cx="660" cy="450" r="14" fill="#8a6fb8"/></g>
+  <text x="700" y="590" font-family="Inter,system-ui,sans-serif" font-size="14" fill="#5b7a9c">Illustrative demo map — not to scale.</text>
+</svg>

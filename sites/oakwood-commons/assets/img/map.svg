@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Illustrative Oakwood neighborhood map">
+  <rect width="800" height="600" fill="#f4efe0"/>
+  <path d="M0 80 Q200 50 400 90 T800 70 L800 0 L0 0 Z" fill="#bfe0c0"/>
+  <path d="M0 520 Q240 480 480 530 T800 510 L800 600 L0 600 Z" fill="#d9ecc9"/>
+  <g stroke="#ffffff" stroke-width="14" fill="none"><path d="M40 300 H760"/><path d="M160 140 V560"/><path d="M420 150 V580"/><path d="M640 170 V560"/></g>
+  <g stroke="#d9a648" stroke-width="8" fill="none" stroke-dasharray="18 14"><path d="M40 400 H760"/></g>
+  <g font-family="Inter,system-ui,sans-serif" font-size="20" fill="#2c5528" font-weight="700">
+    <text x="180" y="345">Garden Market</text>
+    <text x="460" y="240">Oakwood Commons</text>
+    <text x="180" y="540">Community Garden</text>
+    <text x="560" y="540">Library</text>
+    <text x="660" y="350">Transit Stop</text>
+  </g>
+  <g><circle cx="300" cy="440" r="14" fill="#4c7a45"/><circle cx="560" cy="330" r="14" fill="#b64a3c"/><circle cx="210" cy="220" r="14" fill="#3d8a5f"/><circle cx="660" cy="450" r="14" fill="#8a6fb8"/></g>
+  <text x="700" y="590" font-family="Inter,system-ui,sans-serif" font-size="14" fill="#6b8a5a">Illustrative demo map — not to scale.</text>
+</svg>

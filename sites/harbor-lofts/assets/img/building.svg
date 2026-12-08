@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Harbor Lofts residential tower exterior">
+  <defs>
+    <linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe4ef"/><stop offset="1" stop-color="#eef6fa"/></linearGradient>
+    <linearGradient id="bld" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#12395c"/><stop offset="1" stop-color="#2f6d8f"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bsky)"/>
+  <circle cx="660" cy="90" r="46" fill="#f4d58d"/>
+  <rect x="180" y="90" width="440" height="460" fill="url(#bld)"/>
+  <rect x="180" y="90" width="440" height="30" fill="#0d2b47"/>
+  <g fill="#bfe0ef" opacity=".85">
+    <rect x="205" y="140" width="52" height="60"/><rect x="285" y="140" width="52" height="60"/><rect x="365" y="140" width="52" height="60"/><rect x="445" y="140" width="52" height="60"/><rect x="525" y="140" width="52" height="60"/>
+    <rect x="205" y="225" width="52" height="60"/><rect x="285" y="225" width="52" height="60"/><rect x="365" y="225" width="52" height="60"/><rect x="445" y="225" width="52" height="60"/><rect x="525" y="225" width="52" height="60"/>
+    <rect x="205" y="310" width="52" height="60"/><rect x="285" y="310" width="52" height="60"/><rect x="365" y="310" width="52" height="60"/><rect x="445" y="310" width="52" height="60"/><rect x="525" y="310" width="52" height="60"/>
+    <rect x="205" y="395" width="52" height="60"/><rect x="285" y="395" width="52" height="60"/><rect x="365" y="395" width="52" height="60"/><rect x="445" y="395" width="52" height="60"/><rect x="525" y="395" width="52" height="60"/>
+    <rect x="205" y="480" width="52" height="50"/><rect x="285" y="480" width="52" height="50"/><rect x="365" y="480" width="52" height="50"/><rect x="445" y="480" width="52" height="50"/><rect x="525" y="480" width="52" height="50"/>
+  </g>
+  <rect x="330" y="520" width="120" height="30" rx="4" fill="#0d2b47"/>
+  <rect y="550" width="800" height="50" fill="#9fc3d4"/>
+</svg>

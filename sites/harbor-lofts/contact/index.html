@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Harbor Lofts</title>
+  <meta name="description" content="Contact the Harbor Lofts leasing office — phone, email, hours, and FAQs." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b2845'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='Georgia'>H</text></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge gold">Get in Touch</span>
+      <h1 style="margin-top:12px">Contact us</h1>
+      <p>Questions about availability, pricing, pets, or the verification process — we answer every message within one business day.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap split">
+      <div>
+        <div class="card" style="margin-bottom:24px">
+          <h3>Leasing office</h3>
+          <p><strong>Address:</strong> 420 Pierfront Way, Ground Floor, Harbor District</p>
+          <p><strong>Phone:</strong> <a href="tel:+15550142000">(555) 014-2000</a></p>
+          <p><strong>Email:</strong> <a href="mailto:leasing@harborlofts.example">leasing@harborlofts.example</a></p>
+          <p><strong>Hours:</strong> Mon–Fri 9:00–18:00 · Sat–Sun 10:00–16:00</p>
+        </div>
+        <div class="card faq">
+          <h3>Frequently asked</h3>
+          <details open><summary>How does eligibility verification work?</summary><p>Applicants prove income tier (3× rent), 12+ months employment, and a clean ledger through cryptographically signed predicates issued by a verification authority. We receive only pass/fail booleans — never your account numbers or balances.</p></details>
+          <details><summary>What's included in "utilities estimate"?</summary><p>Water and trash are included in every lease. The estimate covers tenant-paid electric, gas, and internet based on unit size and season.</p></details>
+          <details><summary>Can I tour before applying?</summary><p>Yes — tours are free and require no application. Book on the <a href="/tour/">tour page</a> and we'll confirm instantly.</p></details>
+          <details><summary>Are deposits refundable?</summary><p>Security deposits are refundable minus documented damages, per standard state landlord-tenant law.</p></details>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Send a message</h3>
+        <form id="contact-form" novalidate>
+          <label for="c-name">Name</label>
+          <input id="c-name" name="name" type="text" required minlength="2" autocomplete="name" />
+          <label for="c-email">Email</label>
+          <input id="c-email" name="email" type="email" required autocomplete="email" />
+          <label for="c-topic">Topic</label>
+          <select id="c-topic" name="topic">
+            <option value="general">General question</option>
+            <option value="availability">Availability</option>
+            <option value="apply">Application help</option>
+            <option value="pets">Pet policy</option>
+            <option value="tour">Tour reschedule</option>
+          </select>
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" rows="5" required minlength="10"></textarea>
+          <button class="btn teal" type="submit" style="margin-top:20px;width:100%">Send message</button>
+          <p class="form-status" id="c-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+  <script type="module">
+    import { mountChrome, toast } from "/assets/site-ui.js";
+    mountChrome();
+    const params = new URLSearchParams(location.search);
+    if (params.get("topic")) {
+      const sel = document.getElementById("c-topic");
+      if ([...sel.options].some((o) => o.value === params.get("topic"))) sel.value = params.get("topic");
+    }
+    document.getElementById("contact-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = e.target;
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      const status = document.getElementById("c-status");
+      status.className = "form-status ok";
+      status.textContent = "Thanks — your message is queued for the leasing team. (Demo form: nothing is transmitted.)";
+      toast("Message recorded (demo).");
+      f.reset();
+    });
+  </script>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

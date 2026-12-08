@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Shady Rentals</title>
+  <meta name="description" content="Contact the Shady Rentals office — phone, email, hours, and support." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231f5fa8'/><text x='50' y='68' font-size='48' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'>S</text></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Contact us</h1>
+      <p>Questions about a listing, an application, or a tour? We're here to help.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="grid cols-2">
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <h3 style="margin-top:0">Rental District office</h3>
+            <p>1400 Exchange Street, Suite 210<br/>Rental District, NY 10004</p>
+            <p><a href="tel:+15550135000">(555) 013-5000</a><br/><a href="mailto:hello@shadyrentals.example">hello@shadyrentals.example</a></p>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Hours</h3>
+            <ul class="timeline">
+              <li><strong>Mon–Fri:</strong> 9:00 AM – 6:00 PM</li>
+              <li><strong>Saturday:</strong> 10:00 AM – 4:00 PM</li>
+              <li><strong>Sunday:</strong> Closed</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top:20px">
+            <h3 style="margin-top:0">FAQs</h3>
+            <details><summary>How do I schedule a tour?</summary><p>Open any listing and choose "Schedule a tour," or call the office. Tours run daily 9–6.</p></details>
+            <details><summary>What does the application require?</summary><p>A demo application takes about 10 minutes: contact details, employment/income estimate, and references.</p></details>
+            <details><summary>Are pets allowed?</summary><p>It depends on the building — each listing shows its pet policy.</p></details>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Send us a message</h3>
+          <form id="contact-form">
+            <div class="form-grid">
+              <div><label for="c-name">Name</label><input id="c-name" type="text" required placeholder="Your name" /></div>
+              <div><label for="c-email">Email</label><input id="c-email" type="email" required placeholder="you@example.com" /></div>
+            </div>
+            <div class="form-grid" style="margin-top:14px">
+              <div><label for="c-topic">Topic</label>
+                <select id="c-topic">
+                  <option value="general">General question</option>
+                  <option value="tour">Schedule a tour</option>
+                  <option value="application">Application help</option>
+                  <option value="listing">Listing issue</option>
+                </select>
+              </div>
+              <div><label for="c-listing">Listing (optional)</label><select id="c-listing"><option value="">—</option></select></div>
+            </div>
+            <label for="c-msg" style="margin-top:14px;display:block">Message</label>
+            <textarea id="c-msg" rows="5" required placeholder="How can we help?"></textarea>
+            <div style="margin-top:16px;display:flex;gap:12px;align-items:center">
+              <button class="btn" type="submit">Send message</button>
+              <span class="muted" id="c-hint"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer"></div>
+  <script type="module">
+    import { mountChrome, LISTINGS, esc } from "/assets/site-ui.js";
+    mountChrome();
+    document.getElementById("c-listing").innerHTML += LISTINGS
+      .map((l) => `<option value="${l.id}">${esc(l.name)}</option>`).join("");
+    document.getElementById("contact-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const hint = document.getElementById("c-hint");
+      hint.textContent = "Thanks! This demo form doesn't send anything — in production your message would reach the office.";
+      document.getElementById("contact-form").reset();
+    });
+  </script>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

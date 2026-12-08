@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rentals — Shady Rentals</title>
+  <meta name="description" content="Browse all available rentals — filter by bedrooms, price, neighborhood, and availability." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231f5fa8'/><text x='50' y='68' font-size='48' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'>S</text></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>All rentals</h1>
+      <p>Every listing on the market right now — filter to find your fit.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:8px">
+    <div class="wrap">
+      <form class="toolbar" id="filters" aria-label="Rental filters">
+        <div class="field"><label for="f-q">Search</label><input id="f-q" type="search" placeholder="Name, address, neighborhood…" /></div>
+        <div class="field"><label for="f-beds">Bedrooms</label>
+          <select id="f-beds">
+            <option value="any">Any</option><option value="0">Studio</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-max">Max monthly rent</label>
+          <select id="f-max">
+            <option value="">Any</option><option value="1500">$1,500</option><option value="2000">$2,000</option><option value="2500">$2,500</option><option value="99999">No limit</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-area">Neighborhood</label>
+          <select id="f-area"><option value="any">Any</option></select>
+        </div>
+        <div class="field"><label for="f-avail">Availability</label>
+          <select id="f-avail"><option value="any">Any</option><option value="available_now">Available now</option></select>
+        </div>
+        <div class="field"><label for="f-sort">Sort by</label>
+          <select id="f-sort">
+            <option value="rent-asc">Rent: low → high</option><option value="rent-desc">Rent: high → low</option><option value="sqft-desc">Largest</option><option value="name">Name A–Z</option>
+          </select>
+        </div>
+        <div class="field view-toggle" role="group" aria-label="View mode">
+          <label style="margin:0">View</label>
+          <div style="display:flex"><button type="button" id="v-grid" class="active" title="Grid view">▦</button><button type="button" id="v-list" title="List view">☰</button></div>
+        </div>
+        <div class="field grow" style="justify-content:flex-end"><button type="button" class="btn ghost-dark btn-sm" id="f-reset">Reset</button></div>
+      </form>
+
+      <p class="muted" id="result-count" style="margin-bottom:18px"></p>
+      <div class="grid cols-3" id="results"></div>
+      <div class="empty-state" id="empty" hidden>
+        <h3>No rentals match those filters</h3>
+        <p>Try widening your budget or clearing the search box.</p>
+        <button class="btn" id="empty-reset">Reset filters</button>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer"></div>
+  <script type="module">
+    import { mountChrome, LISTINGS, propCard, money, esc } from "/assets/site-ui.js";
+    mountChrome();
+
+    const params = new URLSearchParams(location.search);
+    const neighborhoods = [...new Set(LISTINGS.map((l) => l.neighborhood))].sort();
+    document.getElementById("f-area").innerHTML =
+      `<option value="any">Any</option>` + neighborhoods.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+
+    const state = { q: params.get("q") || "", beds: params.get("beds") || "any", max: params.get("max") || "", area: "any", avail: "any", sort: "rent-asc", view: "grid" };
+    const $ = (id) => document.getElementById(id);
+    $("f-q").value = state.q; $("f-beds").value = state.beds; $("f-max").value = state.max;
+
+    function filtered() {
+      let list = [...LISTINGS];
+      if (state.q) {
+        const q = state.q.toLowerCase();
+        list = list.filter((l) => `${l.name} ${l.address} ${l.neighborhood} ${l.description}`.toLowerCase().includes(q));
+      }
+      if (state.beds !== "any") {
+        const b = state.beds;
+        list = b === "0" ? list.filter((l) => l.bedrooms === 0) : list.filter((l) => l.bedrooms >= Number(b));
+      }
+      if (state.max) list = list.filter((l) => l.monthlyRent <= Number(state.max));
+      if (state.area !== "any") list = list.filter((l) => l.neighborhood === state.area);
+      if (state.avail === "available_now") list = list.filter((l) => l.availability === "available_now");
+      const sorts = {
+        "rent-asc": (a, b) => a.monthlyRent - b.monthlyRent,
+        "rent-desc": (a, b) => b.monthlyRent - a.monthlyRent,
+        "sqft-desc": (a, b) => b.sqft - a.sqft,
+        "name": (a, b) => a.name.localeCompare(b.name),
+      };
+      return list.sort(sorts[state.sort]);
+    }
+
+    function listCard(l) {
+      return `
+      <article class="prop-card" style="flex-direction:row">
+        <a class="prop-media" style="flex:0 0 210px;aspect-ratio:auto;min-height:170px" href="/property/?id=${l.id}">
+          <img src="${l.images[0]}" alt="${esc(l.name)}" loading="lazy" />
+        </a>
+        <div class="prop-body">
+          <a class="prop-title" href="/property/?id=${l.id}">${esc(l.name)}</a>
+          <div class="prop-meta">
+            <span>${l.bedrooms === 0 ? "Studio" : `${l.bedrooms} bd`}</span><span>${l.bathrooms} ba</span>
+            <span>${l.sqft.toLocaleString()} sq ft</span><span>${esc(l.neighborhood)}</span>
+          </div>
+          <p class="muted" style="font-size:.88rem;margin:0">${esc((l.displayDescription || l.description).slice(0, 120))}…</p>
+          <div class="prop-foot">
+            <span><strong style="font-size:1.05rem;color:var(--blue-dark)">${money(l.monthlyRent)}</strong><span class="muted">/mo</span></span>
+            <a class="btn btn-sm" href="/property/?id=${l.id}">View</a>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function render() {
+      const list = filtered();
+      $("result-count").textContent = `${list.length} rental${list.length === 1 ? "" : "s"} found`;
+      $("results").hidden = list.length === 0; $("empty").hidden = list.length !== 0;
+      $("results").innerHTML = state.view === "list" ? list.map(listCard).join("") : list.map(propCard).join("");
+      $("results").className = state.view === "list" ? "grid" : "grid cols-3";
+    }
+
+    $("filters").addEventListener("input", (e) => {
+      const t = e.target;
+      if (t.id === "f-q") state.q = t.value; else if (t.id === "f-beds") state.beds = t.value;
+      else if (t.id === "f-max") state.max = t.value; else if (t.id === "f-area") state.area = t.value;
+      else if (t.id === "f-avail") state.avail = t.value; else if (t.id === "f-sort") state.sort = t.value;
+      render();
+    });
+    const reset = () => {
+      Object.assign(state, { q: "", beds: "any", max: "", area: "any", avail: "any", sort: "rent-asc" });
+      $("f-q").value = ""; $("f-beds").value = "any"; $("f-max").value = ""; $("f-area").value = "any"; $("f-avail").value = "any"; $("f-sort").value = "rent-asc";
+      render();
+    };
+    $("f-reset").addEventListener("click", reset);
+    $("empty-reset").addEventListener("click", reset);
+    $("v-grid").addEventListener("click", () => { state.view = "grid"; $("v-grid").classList.add("active"); $("v-list").classList.remove("active"); render(); });
+    $("v-list").addEventListener("click", () => { state.view = "list"; $("v-list").classList.add("active"); $("v-grid").classList.remove("active"); render(); });
+    render();
+  </script>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

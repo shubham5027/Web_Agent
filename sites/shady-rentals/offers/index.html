@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rental Offers — Shady Rentals</title>
+  <meta name="description" content="Current rental promotions and special offers at Shady Rentals." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231f5fa8'/><text x='50' y='68' font-size='48' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'>S</text></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Rental offers</h1>
+      <p>Limited-time promotions on select units. Offers change monthly — apply soon.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="grid cols-3" id="offers"></div>
+      <div class="card" style="margin-top:36px">
+        <h3>How offers work</h3>
+        <ul class="timeline">
+          <li>Offers apply at application time — mention the offer name or code.</li>
+          <li>Credits are applied to your first months of rent after move-in.</li>
+          <li>One offer per household; offers can't be combined unless stated.</li>
+          <li>Questions? <a href="/contact/">Contact the office</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer"></div>
+  <script type="module">
+    import { mountChrome, LISTINGS, money, esc } from "/assets/site-ui.js";
+    import { OFFERS } from "/catalog.js";
+    mountChrome();
+
+    document.getElementById("offers").innerHTML = OFFERS.map((o) => {
+      const linked = o.listingId ? LISTINGS.find((l) => l.id === o.listingId) : null;
+      return `
+      <article class="card offer-card">
+        <span class="badge blue">Offer</span>
+        <h3 style="margin-top:10px">${esc(o.title)}</h3>
+        <p class="muted">${esc(o.detail)}</p>
+        ${linked ? `<p style="font-size:.88rem"><strong>Eligible unit:</strong> <a href="/property/?id=${linked.id}">${esc(linked.name)}</a> — ${money(linked.monthlyRent)}/mo</p>` : ""}
+        <a class="btn btn-sm" href="/apply/">Apply now →</a>
+      </article>`;
+    }).join("");
+  </script>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

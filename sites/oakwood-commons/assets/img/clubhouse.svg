@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Oakwood Commons clubhouse interior">
+  <defs>
+    <linearGradient id="chwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6b38"/><stop offset="1" stop-color="#2c5528"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#chwall)"/>
+  <rect y="430" width="800" height="170" fill="#b98d63"/>
+  <g stroke="#8a5a33" stroke-width="4" opacity=".4"><line x1="0" y1="490" x2="800" y2="490"/></g>
+  <rect x="240" y="120" width="320" height="180" rx="10" fill="#fdf8ec"/>
+  <text x="400" y="200" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#2c5528">OAKWOOD</text>
+  <text x="400" y="238" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#7fae6d">COMMONS CLUBHOUSE</text>
+  <rect x="140" y="340" width="520" height="90" rx="14" fill="#7a4e2a"/>
+  <rect x="140" y="340" width="520" height="34" rx="14" fill="#8a5a33"/>
+  <rect x="300" y="300" width="200" height="44" rx="10" fill="#fdf8ec"/>
+  <circle cx="110" cy="200" r="34" fill="#f4d98c"/><circle cx="690" cy="200" r="34" fill="#f4d98c"/>
+</svg>

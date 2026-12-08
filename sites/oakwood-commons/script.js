@@ -1,31 +1,16 @@
 import { evaluateEligibility } from "./shared/core/eligibility.js";
 import { createBookingReceipt, validateTourDate, validateTourSlot } from "./shared/core/booking.js";
 
-const LISTINGS = [
-  {
-    id: "oakwood-2br",
-    name: "2BR Oakwood Garden",
-    address: "118 Oakwood Terrace, Apt 2A",
-    bedrooms: 2,
-    bathrooms: 1.5,
-    sqft: 980,
-    monthlyRent: 2150,
-    securityDeposit: 1800,
-    utilitiesIncluded: true,
-    estimatedUtilities: 0,
-    utilityNotes: "All utilities (electric, gas, water, trash, gigabit fiber) included in rent.",
-    applicationFee: 35,
-    petPolicy: {
-      allowed: true,
-      maxPets: 1,
-      monthlyPetRent: 35,
-      petDeposit: 200,
-      notes: "1 cat or small dog up to 35 lbs allowed.",
-    },
-    availableSlots: ["09:30", "13:00", "15:30"],
-    requiredPredicates: ["income_tier_3x", "employment_12m_plus", "clean_ledger"],
-  },
-];
+import { CATALOG, VERIFIED_LISTINGS } from "./catalog.js";
+
+// Agent-facing inventory is the verified subset only; the full demo
+// catalog powers the human-facing website UI.
+const LISTINGS = VERIFIED_LISTINGS;
+export { LISTINGS, CATALOG };
+
+const lookup = (id, fallback = "oakwood-2br") =>
+  CATALOG.find((l) => l.id === (id || fallback)) || null;
+
 
 class OakwoodCommonsPage {
   constructor() {
@@ -48,7 +33,7 @@ class OakwoodCommonsPage {
   }
 
   checkEligibility({ propertyId = "oakwood-2br", predicates = {} } = {}) {
-    const listing = LISTINGS.find((l) => l.id === propertyId);
+    const listing = lookup(propertyId);
     if (!listing) {
       return { ok: false, reason: `Unknown propertyId: ${propertyId}` };
     }
@@ -66,7 +51,7 @@ class OakwoodCommonsPage {
   }
 
   checkTour({ propertyId = "oakwood-2br", date, slot, visitorName } = {}) {
-    const listing = LISTINGS.find((l) => l.id === propertyId);
+    const listing = lookup(propertyId);
     if (!listing) {
       return { ok: false, reason: `Unknown propertyId: ${propertyId}` };
     }
@@ -89,7 +74,7 @@ class OakwoodCommonsPage {
   }
 
   requestTour(args = {}) {
-    const listing = LISTINGS.find((l) => l.id === (args.propertyId || "oakwood-2br"));
+    const listing = lookup(args.propertyId);
     if (!listing) {
       return { ok: false, reason: `Unknown propertyId: ${args.propertyId}` };
     }
@@ -137,12 +122,29 @@ if (typeof window !== "undefined") {
     App.page.renderBookings();
     const form = document.querySelector("#tour-form");
     const status = document.querySelector("#tour-form-status");
+    const propertySelect = document.querySelector("#tour-property");
+    if (propertySelect) {
+      propertySelect.innerHTML = CATALOG.map(
+        (l) => `<option value="${l.id}">${l.name} — $${l.monthlyRent.toLocaleString()}/mo</option>`
+      ).join("");
+      const syncSlots = () => {
+        const listing = CATALOG.find((l) => l.id === propertySelect.value);
+        const slotSelect = document.querySelector("#tour-slot");
+        if (listing && slotSelect) {
+          slotSelect.innerHTML = listing.availableSlots
+            .map((s) => `<option value="${s}">${s}</option>`)
+            .join("");
+        }
+      };
+      propertySelect.addEventListener("change", syncSlots);
+      syncSlots();
+    }
     if (form) {
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         const data = new FormData(form);
         const res = App.page.requestTour({
-          propertyId: "oakwood-2br",
+          propertyId: data.get("propertyId") || propertySelect?.value || "oakwood-2br",
           visitorName: data.get("visitorName"),
           date: data.get("date"),
           slot: data.get("slot"),

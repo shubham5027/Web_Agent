@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Oakwood Commons garden apartments among trees">
+  <defs>
+    <linearGradient id="osky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcefd9"/><stop offset="1" stop-color="#f6efdc"/></linearGradient>
+    <linearGradient id="ograss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fae6d"/><stop offset="1" stop-color="#4c7a45"/></linearGradient>
+  </defs>
+  <rect width="1200" height="470" fill="url(#osky)"/>
+  <circle cx="1020" cy="110" r="70" fill="#f4d98c"/>
+  <g fill="#5d8a4e">
+    <rect x="80" y="150" width="300" height="220" rx="8" fill="#8a5a33"/>
+    <rect x="80" y="150" width="300" height="26" rx="8" fill="#6e4525"/>
+    <g fill="#bfe0c0"><rect x="105" y="195" width="46" height="52"/><rect x="190" y="195" width="46" height="52"/><rect x="275" y="195" width="46" height="52"/><rect x="105" y="265" width="46" height="52"/><rect x="190" y="265" width="46" height="52"/><rect x="275" y="265" width="46" height="52"/></g>
+    <rect x="430" y="190" width="260" height="180" rx="8" fill="#9a6a3d"/>
+    <rect x="430" y="190" width="260" height="22" rx="8" fill="#7a4e2a"/>
+    <g fill="#cfe8c8"><rect x="455" y="230" width="42" height="46"/><rect x="525" y="230" width="42" height="46"/><rect x="595" y="230" width="42" height="46"/><rect x="455" y="295" width="42" height="46"/><rect x="525" y="295" width="42" height="46"/><rect x="595" y="295" width="42" height="46"/></g>
+    <rect x="760" y="160" width="280" height="210" rx="8" fill="#7a4e2a"/>
+    <g fill="#bfe0c0"><rect x="785" y="205" width="42" height="46"/><rect x="850" y="205" width="42" height="46"/><rect x="915" y="205" width="42" height="46"/><rect x="785" y="270" width="42" height="46"/><rect x="850" y="270" width="42" height="46"/><rect x="915" y="270" width="42" height="46"/></g>
+  </g>
+  <rect y="370" width="1200" height="330" fill="url(#ograss)"/>
+  <g>
+    <circle cx="150" cy="560" r="60" fill="#3d6b38"/><circle cx="150" cy="520" r="46" fill="#4c7a45"/>
+    <circle cx="1060" cy="580" r="70" fill="#3d6b38"/><circle cx="1060" cy="530" r="52" fill="#4c7a45"/>
+    <circle cx="560" cy="600" r="50" fill="#35632f"/>
+  </g>
+  <g fill="#e88ca0"><circle cx="300" cy="450" r="10"/><circle cx="320" cy="470" r="10"/><circle cx="880" cy="450" r="10"/><circle cx="900" cy="470" r="10"/></g>
+  <g fill="#f4d98c"><circle cx="330" cy="445" r="8"/><circle cx="910" cy="445" r="8"/></g>
+</svg>

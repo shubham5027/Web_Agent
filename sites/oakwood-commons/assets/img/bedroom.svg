@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Oakwood Commons cozy bedroom">
+  <defs>
+    <linearGradient id="obd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f0d8"/><stop offset="1" stop-color="#bfe0c0"/></linearGradient>
+    <linearGradient id="obfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#caa27a"/><stop offset="1" stop-color="#a87c52"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="#f6efdc"/>
+  <rect y="400" width="800" height="200" fill="url(#obfl)"/>
+  <rect x="150" y="90" width="500" height="270" fill="url(#obd)" stroke="#8a5a33" stroke-width="14"/>
+  <g stroke="#8a5a33" stroke-width="8"><line x1="400" y1="90" x2="400" y2="360"/><line x1="150" y1="225" x2="650" y2="225"/></g>
+  <rect x="90" y="300" width="620" height="110" rx="14" fill="#fdf8ec"/>
+  <rect x="90" y="300" width="620" height="46" rx="14" fill="#4c7a45"/>
+  <rect x="130" y="262" width="150" height="58" rx="20" fill="#fff"/>
+  <rect x="520" y="262" width="150" height="58" rx="20" fill="#fff"/>
+  <rect x="310" y="330" width="180" height="70" rx="8" fill="#8a5a33"/>
+  <g fill="#7fae6d"><rect x="620" y="200" width="14" height="90"/><circle cx="627" cy="185" r="26"/></g>
+  <rect x="30" y="60" width="24" height="380" fill="#8a5a33"/><rect x="746" y="60" width="24" height="380" fill="#8a5a33"/>
+</svg>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verification History — Attestor Vault</title>
+  <meta name="description" content="Attestor Vault verification history — issued predicates, issuers, expirations, and signature status." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f1e3d'/><rect x='28' y='42' width='44' height='30' rx='6' fill='%232563eb'/><path d='M40 42v-8a10 10 0 0 1 20 0v8' stroke='%23fff' stroke-width='6' fill='none'/></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge blue">Audit Trail</span>
+      <h1 style="margin-top:12px">Verification history</h1>
+      <p>Every issuance is logged with its predicate, issuer, timestamps, and live signature status. This session's issuances appear below.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Verification ID</th><th>Predicate</th><th>Issuer</th><th>Issued</th><th>Expires</th><th>Signature</th></tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="6" class="muted">No verifications yet this session. Issue claims from the <a href="/dashboard/">dashboard</a> or a predicate page.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-top:28px">
+        <h3>Retention &amp; privacy</h3>
+        <p class="muted">Claims are short-lived (1-hour TTL) and carry no personal identifiers beyond an opaque subject ID. History rows persist only for this browser session — closing the tab clears them.</p>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer"></div>
+  <script type="module">
+    import { mountChrome, esc, fmtDate } from "/assets/site-ui.js";
+    import { App } from "/script.js";
+    mountChrome();
+
+    const body = document.getElementById("history-body");
+    let issuerJwk = null;
+    let issuerKeys = {};
+
+    async function ensureIssuer() {
+      if (!issuerJwk) {
+        const info = await App.page.getIssuerInfo();
+        issuerJwk = info.publicKeyJwk;
+        issuerKeys = { [info.issuer.id]: issuerJwk, [info.issuer.origin]: issuerJwk };
+      }
+      return issuerKeys;
+    }
+
+    function loadHistory() {
+      try { return JSON.parse(sessionStorage.getItem("av-history") || "[]"); }
+      catch { return []; }
+    }
+
+    async function render() {
+      const rows = loadHistory();
+      if (!rows.length) return;
+      const trusted = await ensureIssuer();
+      const { verifyPredicateClaim } = await import("/shared/packages/selective-disclosure-bridge/index.js");
+      const rendered = [];
+      for (const c of rows) {
+        let badge;
+        try {
+          const v = await verifyPredicateClaim(c, { trustedIssuers: trusted });
+          badge = v.valid
+            ? '<span class="badge green">Signature valid</span>'
+            : `<span class="badge red">${esc(v.reason || "invalid")}</span>`;
+        } catch (e) {
+          badge = `<span class="badge red">${esc(e.message)}</span>`;
+        }
+        rendered.push(`
+        <tr>
+          <td class="mono">${esc(c.nonce ? String(c.nonce).slice(0, 10) : "—")}</td>
+          <td><code>${esc(c.predicate)}</code></td>
+          <td>${esc(c.issuer.name)}</td>
+          <td>${fmtDate(c.issuedAt)}</td>
+          <td>${fmtDate(c.expiresAt)}</td>
+          <td>${badge}</td>
+        </tr>`);
+      }
+      body.innerHTML = rendered.join("");
+    }
+    window.addEventListener("av:claims-issued", render);
+    render();
+  </script>
+  <script type="module" src="/script.js"></script>
+  <script type="module" src="/site.js"></script>
+</body>
+</html>

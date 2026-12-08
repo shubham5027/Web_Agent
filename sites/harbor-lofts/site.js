@@ -14,6 +14,8 @@ export class AssistantMount {
 
   static async start() {
     const status = document.querySelector("#assistant-status");
+    const mount = document.querySelector("#agent-app");
+    if (!mount) return null;
     const siteBase = new URL("./", import.meta.url).href;
     try {
       const { boot } = await import("./runtime/index.js");
@@ -22,12 +24,12 @@ export class AssistantMount {
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
       AssistantMount.engine = booted.engine;
-      status.textContent = "Harbor Lofts assistant connected.";
+      if (status) status.textContent = "Harbor Lofts assistant connected.";
       const first = document.querySelector("#ns-msgs .ns-msg.bot");
       if (first) first.textContent = AssistantMount.GREETING;
       return booted.engine;
     } catch (error) {
-      status.textContent = "Assistant could not load. You can still use the tour form above.";
+      if (status) status.textContent = "Assistant could not load. You can still use the tour form above.";
       console.error("Assistant startup failed", error);
       return null;
     }

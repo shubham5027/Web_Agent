@@ -3,6 +3,7 @@ import {
   ALLOWED_PREDICATES,
   exportIssuerKeyPairJwk,
   generateIssuerKeyPair,
+  importIssuerPrivateKeyJwk,
   issuePredicateClaim,
 } from "./shared/packages/selective-disclosure-bridge/index.js";
 
@@ -29,8 +30,19 @@ class AttestorVaultPage {
   async ensureKeys() {
     if (!this.keyPairPromise) {
       this.keyPairPromise = (async () => {
+        // Reuse the session-scoped demo key when available so claims issued
+        // on one page still verify on another within the same browser session.
+        const store = typeof sessionStorage !== "undefined" ? sessionStorage : null;
+        try {
+          const stored = store ? JSON.parse(store.getItem("av-issuer-key") || "null") : null;
+          if (stored?.privateKeyJwk && stored?.publicKeyJwk) {
+            const privateKey = await importIssuerPrivateKeyJwk(stored.privateKeyJwk);
+            return { kp: { privateKey }, publicKeyJwk: stored.publicKeyJwk };
+          }
+        } catch { /* fall through to fresh key */ }
         const kp = await generateIssuerKeyPair();
         const jwk = await exportIssuerKeyPairJwk(kp);
+        try { store?.setItem("av-issuer-key", JSON.stringify(jwk)); } catch { /* ignore */ }
         return { kp, publicKeyJwk: jwk.publicKeyJwk };
       })();
     }
@@ -104,7 +116,9 @@ if (typeof window !== "undefined") {
     const out = document.querySelector("#claims-preview");
     if (btn && out) {
       btn.addEventListener("click", async () => {
-        const res = await App.page.issuePredicates({ targetMonthlyRent: 2400 });
+        const rentInput = document.querySelector("#demo-rent");
+        const rent = rentInput ? Number(rentInput.value) : 2400;
+        const res = await App.page.issuePredicates({ targetMonthlyRent: Number.isFinite(rent) && rent > 0 ? rent : 2400 });
         out.textContent = JSON.stringify(res, null, 2);
       });
     }

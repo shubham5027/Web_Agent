@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apply — Shady Rentals</title>
+  <meta name="description" content="Demo rental application portal — no real personal information is collected." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231f5fa8'/><text x='50' y='68' font-size='48' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'>S</text></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Rental application</h1>
+      <p>Demo application portal — fictional data only, nothing is transmitted or stored.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap" style="max-width:760px">
+      <div class="card">
+        <h3 style="margin-top:0">1 · Choose a listing</h3>
+        <form id="apply-form">
+          <div class="form-grid">
+            <div>
+              <label for="a-id">Property</label>
+              <select id="a-id" required></select>
+            </div>
+            <div>
+              <label for="a-date">Desired move-in date</label>
+              <input id="a-date" type="date" required />
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <h3>2 · Applicant details <span class="badge blue">Demo</span></h3>
+        <p class="muted" style="font-size:.9rem">This is a demonstration form. Do not enter real personal information — nothing is sent anywhere.</p>
+        <div class="form-grid">
+          <div><label for="a-name">Full name (demo)</label><input id="a-name" type="text" autocomplete="off" placeholder="Jordan Sample" /></div>
+          <div><label for="a-email">Email (demo)</label><input id="a-email" type="email" autocomplete="off" placeholder="jordan@example.com" /></div>
+          <div><label for="a-phone">Phone (demo)</label><input id="a-phone" type="tel" autocomplete="off" placeholder="(555) 010-0000" /></div>
+          <div><label for="a-occ">Occupation (demo)</label><input id="a-occ" type="text" autocomplete="off" placeholder="Product designer" /></div>
+        </div>
+        <div class="form-grid" style="margin-top:16px">
+          <div><label for="a-income">Estimated monthly income (demo)</label><input id="a-income" type="number" min="0" step="100" placeholder="5000" /></div>
+          <div><label for="a-pets">Pets</label>
+            <select id="a-pets"><option value="none">No pets</option><option value="cat">Cat</option><option value="dog">Dog</option><option value="multiple">Multiple</option></select>
+          </div>
+        </div>
+        <label for="a-msg" style="margin-top:16px;display:block">Message to landlord (optional)</label>
+        <textarea id="a-msg" rows="3" placeholder="Tell the landlord a little about yourself…"></textarea>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <label style="display:flex;gap:10px;align-items:flex-start">
+          <input type="checkbox" id="a-consent" style="margin-top:4px" />
+          <span>I understand this is a <strong>demo application</strong>. No real data is collected, transmitted, or stored by this site.</span>
+        </label>
+        <div style="margin-top:16px;display:flex;gap:12px">
+          <button class="btn" id="a-submit" type="button" disabled>Submit application</button>
+          <span class="muted" id="a-hint">Check the demo-data box to enable submission.</span>
+        </div>
+      </div>
+
+      <div class="card" id="a-done" hidden style="margin-top:20px;text-align:center">
+        <h3>Application received (demo)</h3>
+        <p class="muted">This is a simulated confirmation — no application was actually submitted anywhere.</p>
+        <p><strong id="a-ref"></strong></p>
+        <a class="btn" href="/rentals/">Back to rentals</a>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer"></div>
+  <script type="module">
+    import { mountChrome, LISTINGS, findListing, money, esc } from "/assets/site-ui.js";
+    mountChrome();
+
+    const $ = (id) => document.getElementById(id);
+    const preselect = new URLSearchParams(location.search).get("id");
+    $("a-id").innerHTML = LISTINGS
+      .map((l) => `<option value="${l.id}" ${l.id === preselect ? "selected" : ""}>${esc(l.name)} — ${money(l.monthlyRent)}/mo (${esc(l.neighborhood)})</option>`)
+      .join("");
+    const today = new Date().toISOString().slice(0, 10);
+    $("a-date").min = today;
+
+    $("a-consent").addEventListener("change", (e) => {
+      $("a-submit").disabled = !e.target.checked;
+      $("a-hint").textContent = e.target.checked ? "" : "Check the demo-data box to enable submission.";
+    });
+
+    $("a-submit").addEventListener("click", () => {
+      const l = findListing($("a-id").value);
+      const ref = "SR-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      $("a-ref").textContent = `Reference: ${ref} · ${l ? l.name : "listing"}`;
+      document.querySelector("#apply-form").closest(".card").hidden = true;
+      document.querySelectorAll("#a-name,#a-email,#a-phone,#a-occ,#a-income,#a-pets,#a-msg").forEach((el) => { el.value = ""; });
+      document.getElementById("a-done").hidden = false;
+      document.getElementById("a-done").scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

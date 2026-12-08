@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Income Verification — Attestor Vault</title>
+  <meta name="description" content="Income tier verification: prove 3× rent eligibility with a signed predicate, never raw income." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f1e3d'/><rect x='28' y='42' width='44' height='30' rx='6' fill='%232563eb'/><path d='M40 42v-8a10 10 0 0 1 20 0v8' stroke='%23fff' stroke-width='6' fill='none'/></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge blue">Predicate</span>
+      <h1 style="margin-top:12px">Income verification</h1>
+      <p>Prove that income meets 3× the target rent — or a tiered threshold — without disclosing a salary figure.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="card" style="margin-bottom:24px">
+            <h3>How the income predicate works</h3>
+            <ul class="timeline">
+              <li>We evaluate the tenant's gross monthly income against <code>3 × targetRent</code> inside the issuer.</li>
+              <li>The result is a signed boolean plus an optional tier label (<code>tier_3x_plus</code>).</li>
+              <li>The claim contains no income figure — only the pass/fail answer.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Try it</h3>
+            <p class="muted">Enter a target rent and issue the <code>income_tier_3x</code> claim for the demo tenant.</p>
+            <div class="form-grid">
+              <div><label for="rent">Target monthly rent (USD)</label><input id="rent" type="number" min="100" step="50" value="2400" /></div>
+              <div style="display:flex;align-items:end"><button class="btn teal" id="go" type="button" style="width:100%">Issue claim</button></div>
+            </div>
+            <p class="form-status" id="status" role="status"></p>
+          </div>
+        </div>
+        <div id="result">
+          <div class="empty-state card"><h3>No claim issued</h3><p>Run a verification to see the signed predicate.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer"></div>
+  <script type="module">
+    import { mountChrome, claimCard, issueForRent } from "/assets/site-ui.js";
+    mountChrome();
+    document.getElementById("go").addEventListener("click", async () => {
+      const status = document.getElementById("status");
+      const out = document.getElementById("result");
+      status.className = "form-status"; status.textContent = "Evaluating & signing…";
+      const rent = Number(document.getElementById("rent").value);
+      const res = await issueForRent(Number.isFinite(rent) && rent > 0 ? rent : 2400);
+      if (!res.ok) { status.className = "form-status err"; status.textContent = res.reason; return; }
+      const claim = res.claims.find((c) => c.predicate === "income_tier_3x");
+      out.innerHTML = await claimCard(claim, res.publicKeyJwk, res.issuer.id);
+      window.dispatchEvent(new CustomEvent("av:claims-issued", { detail: { claims: [claim] } }));
+      status.className = "form-status ok";
+      status.textContent = `Required monthly income for ${money_fmt(rent)} rent: ${money_fmt(rent * 3)} — result ${claim.value ? "PASS" : "FAIL"}.`;
+    });
+    const money_fmt = (n) => `$${Number(n).toLocaleString()}`;
+  </script>
+  <script type="module" src="/script.js"></script>
+  <script type="module" src="/site.js"></script>
+</body>
+</html>

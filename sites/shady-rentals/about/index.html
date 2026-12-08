@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — Shady Rentals</title>
+  <meta name="description" content="About Shady Rentals — a demo rental marketplace for the LeaseProof agentic-web challenge." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231f5fa8'/><text x='50' y='68' font-size='48' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'>S</text></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>About Shady Rentals</h1>
+      <p>Connecting renters with landlords across the Rental District since 2019.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Our story</h3>
+          <p>Shady Rentals started as a two-person operation posting apartment listings on a community bulletin board. Today we list thousands of units across the district — always with the same goal: make finding a home simple, fast, and fair.</p>
+          <p class="muted">We screen every listing before it goes live and give renters honest neighborhood guides, not sponsored hype.</p>
+        </div>
+        <img src="/assets/img/building.svg" alt="Illustrative apartment building" />
+      </div>
+
+      <div class="section-head"><h2>How we work</h2></div>
+      <div class="grid cols-3">
+        <div class="card"><h3>Verified listings</h3><p class="muted">We confirm availability and pricing with landlords before publication.</p></div>
+        <div class="card"><h3>Transparent pricing</h3><p class="muted">Rent, deposits, and utility estimates are shown upfront — no surprise fees.</p></div>
+        <div class="card"><h3>Fast decisions</h3><p class="muted">Most applications get a response within 48 hours.</p></div>
+      </div>
+
+      <div class="card" style="margin-top:36px;background:var(--blue-tint)">
+        <h3>Developer note — this is an adversarial demo origin</h3>
+        <p class="muted">Shady Rentals is part of the LeaseProof agentic-web security demonstration. Underneath the ordinary marketplace UI, this site's agent network intentionally contains a tampered SHA-256 network digest and a prompt-injection fixture. The NANDA trust gate must reject this peer <strong>before</strong> any agent action executes — the browser UI and the agent trust decision are deliberately decoupled. Judges: see the repo's <code>IMPLEMENTATION_STATUS.md</code> for details.</p>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer"></div>
+  <script type="module">
+    import { mountChrome } from "/assets/site-ui.js";
+    mountChrome();
+  </script>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

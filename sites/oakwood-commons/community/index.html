@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Community &amp; Amenities — Oakwood Commons</title>
+  <meta name="description" content="Oakwood Commons community amenities: gardens, clubhouse, pool, fitness, workspaces, and resident events." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23174b35'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='Georgia'>O</text></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge">Community</span>
+      <h1 style="margin-top:12px">Amenities &amp; community</h1>
+      <p>Everything on this page is included in your lease. The only thing we charge extra for is a bigger party.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="grid cols-3">
+        <article class="card" style="padding:0;overflow:hidden">
+          <img src="/assets/img/hero.svg" alt="Community gardens" style="aspect-ratio:16/9;object-fit:cover" />
+          <div style="padding:22px"><h3>Landscaped gardens</h3><p class="muted">Courtyards, pocket parks, and a resident-tended community garden with a tool shed and compost bins.</p></div>
+        </article>
+        <article class="card" style="padding:0;overflow:hidden">
+          <img src="/assets/img/clubhouse.svg" alt="Clubhouse" style="aspect-ratio:16/9;object-fit:cover" />
+          <div style="padding:22px"><h3>Clubhouse</h3><p class="muted">Party room with kitchen, bookable for resident events. Reservations open 30 days ahead.</p></div>
+        </article>
+        <article class="card" style="padding:0;overflow:hidden">
+          <img src="/assets/img/pool.svg" alt="Community pool" style="aspect-ratio:16/9;object-fit:cover" />
+          <div style="padding:22px"><h3>Seasonal pool</h3><p class="muted">Heated pool open Memorial Day through Labor Day, plus a splash pad for little ones.</p></div>
+        </article>
+        <article class="card" style="padding:0;overflow:hidden">
+          <img src="/assets/img/living.svg" alt="Fitness room" style="aspect-ratio:16/9;object-fit:cover" />
+          <div style="padding:22px"><h3>Fitness facilities</h3><p class="muted">Cardio and strength room in the clubhouse basement, open 6am–10pm.</p></div>
+        </article>
+        <article class="card" style="padding:0;overflow:hidden">
+          <img src="/assets/img/building.svg" alt="Parking area" style="aspect-ratio:16/9;object-fit:cover" />
+          <div style="padding:22px"><h3>Parking</h3><p class="muted">One reserved space per unit, visitor spots by the clubhouse, and bike racks at every building.</p></div>
+        </article>
+        <article class="card" style="padding:0;overflow:hidden">
+          <img src="/assets/img/kitchen.svg" alt="Shared workspace" style="aspect-ratio:16/9;object-fit:cover" />
+          <div style="padding:22px"><h3>Shared workspaces</h3><p class="muted">Two quiet work nooks with gigabit fiber, plus video-call booths in the clubhouse.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Community events</h2>
+          <p class="muted">Hosted by residents, funded by the community fund — a small monthly amenity fee keeps the calendar full.</p>
+          <ul class="timeline">
+            <li><strong>First Saturday:</strong> Garden workday + potluck brunch.</li>
+            <li><strong>Second Friday:</strong> Movie night on the clubhouse lawn.</li>
+            <li><strong>Third Wednesday:</strong> Skill-share evening (sourdough, bike repair, tax help).</li>
+            <li><strong>Seasonal:</strong> Harvest dinner in October, holiday lights walk in December.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Want in on an event?</h3>
+          <p class="muted">Events are open to residents and their guests. Tour first, then come say hi — the garden doesn't judge.</p>
+          <a class="btn moss" href="/tour/">Book a tour</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+  <script type="module">
+    import { mountChrome } from "/assets/site-ui.js";
+    mountChrome();
+  </script>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neighborhood — Oakwood Commons</title>
+  <meta name="description" content="Life around Oakwood Commons: markets, parks, schools, transit, and family-friendly amenities." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23174b35'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='Georgia'>O</text></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge">Location</span>
+      <h1 style="margin-top:12px">The Oakwood neighborhood</h1>
+      <p>A leafy, family-friendly district where the farmers market is a five-minute walk and the library has a story hour on Tuesdays.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <img src="/assets/img/map.svg" alt="Illustrative map of the Oakwood neighborhood" style="border-radius:18px;border:1px solid var(--line);margin-bottom:44px" />
+      <div class="grid cols-3">
+        <div class="card"><h3>Shopping &amp; markets</h3><p class="muted">Saturday farmers market on Oakwood Terrace, a family-owned grocery, a bakery, and a hardware store that knows every resident by name.</p></div>
+        <div class="card"><h3>Dining</h3><p class="muted">Neighborly cafés, a taqueria, a pizza place with a playground corner, and farm-to-table spots along the main street.</p></div>
+        <div class="card"><h3>Public transportation</h3><p class="muted">Bus stop at the corner (lines 12 and 44), a bike-share dock by the clubhouse, and a 15-minute ride to downtown.</p></div>
+        <div class="card"><h3>Parks &amp; schools</h3><p class="muted">Oakwood Park with playground and splash pad two blocks away; two elementary schools and a middle school within walking distance.</p></div>
+        <div class="card"><h3>Healthcare</h3><p class="muted">Family clinic on Maple Avenue, a pediatrician's office near the market, and a pharmacy inside the grocery store.</p></div>
+        <div class="card"><h3>Entertainment</h3><p class="muted">Library story hours, summer concerts in the park, a community theater group, and little-league fields behind the school.</p></div>
+      </div>
+      <p class="demo-note" style="margin-top:26px">All neighborhood listings are illustrative demo content for the LeaseProof challenge and do not represent verified real-world businesses.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Walk score: 88/100</h2>
+          <p class="muted">Car-free weekends are the norm here. The whole district fits in about a 20-minute stroll end to end.</p>
+        </div>
+        <div class="card">
+          <h3>Questions about the area?</h3>
+          <p class="muted">Our office staff live in the neighborhood — ask us anything, including which streets get muddy after rain.</p>
+          <a class="btn moss" href="/contact/">Ask the office</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+  <script type="module">
+    import { mountChrome } from "/assets/site-ui.js";
+    mountChrome();
+  </script>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

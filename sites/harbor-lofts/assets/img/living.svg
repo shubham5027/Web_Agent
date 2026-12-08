@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Bright waterfront living room interior">
+  <defs>
+    <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4f8"/><stop offset="1" stop-color="#cfe4ee"/></linearGradient>
+    <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b48f"/><stop offset="1" stop-color="#b98d63"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#wl)"/>
+  <rect y="430" width="800" height="170" fill="url(#fl)"/>
+  <g stroke="#8a5a33" stroke-width="4" opacity=".5"><line x1="0" y1="480" x2="800" y2="480"/><line x1="0" y1="540" x2="800" y2="540"/></g>
+  <rect x="70" y="120" width="300" height="210" fill="#f7fafc" stroke="#b8c9d6" stroke-width="10"/>
+  <g stroke="#9db8c8" stroke-width="6"><line x1="220" y1="120" x2="220" y2="330"/><line x1="70" y1="225" x2="370" y2="225"/></g>
+  <rect x="450" y="250" width="240" height="90" rx="18" fill="#2f6d8f"/>
+  <rect x="450" y="200" width="240" height="60" rx="18" fill="#3f86a8"/>
+  <rect x="470" y="215" width="90" height="30" rx="10" fill="#dff1f7"/>
+  <rect x="620" y="300" width="14" height="80" fill="#12395c"/><rect x="660" y="300" width="14" height="80" fill="#12395c"/>
+  <rect x="90" y="350" width="180" height="80" rx="10" fill="#e8d5b7"/>
+  <rect x="300" y="350" width="60" height="120" rx="8" fill="#8a5a33"/>
+  <rect x="40" y="90" width="26" height="340" fill="#12395c"/><rect x="344" y="90" width="26" height="340" fill="#12395c"/>
+</svg>

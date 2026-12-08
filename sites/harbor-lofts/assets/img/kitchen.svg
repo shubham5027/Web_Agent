@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Harbor Lofts modern kitchen">
+  <defs>
+    <linearGradient id="kwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7f9"/><stop offset="1" stop-color="#dce8ee"/></linearGradient>
+    <linearGradient id="kct" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eef2"/><stop offset="1" stop-color="#b9ccd8"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#kwall)"/>
+  <rect y="430" width="800" height="170" fill="#8a5a33"/>
+  <g stroke="#6e4525" stroke-width="3" opacity=".4"><line x1="0" y1="480" x2="800" y2="480"/><line x1="0" y1="540" x2="800" y2="540"/></g>
+  <rect x="60" y="90" width="340" height="240" fill="#fff" stroke="#b8c9d6" stroke-width="10"/>
+  <g stroke="#9db8c8" stroke-width="6"><line x1="230" y1="90" x2="230" y2="330"/><line x1="60" y1="210" x2="400" y2="210"/></g>
+  <rect x="450" y="120" width="300" height="24" rx="6" fill="#12395c"/>
+  <g><rect x="470" y="160" width="70" height="34" rx="8" fill="#2f6d8f"/><rect x="560" y="160" width="70" height="34" rx="8" fill="#2f6d8f"/><rect x="650" y="160" width="70" height="34" rx="8" fill="#2f6d8f"/></g>
+  <rect x="120" y="350" width="560" height="80" rx="10" fill="url(#kct)"/>
+  <rect x="140" y="430" width="520" height="60" fill="#5d7285"/>
+  <rect x="200" y="300" width="70" height="52" rx="8" fill="#3f86a8"/><rect x="290" y="300" width="70" height="52" rx="8" fill="#3f86a8"/>
+  <rect x="560" y="90" width="14" height="120" fill="#8a5a33"/><rect x="586" y="90" width="14" height="120" fill="#8a5a33"/>
+  <circle cx="690" cy="360" r="26" fill="#f4a259"/>
+</svg>

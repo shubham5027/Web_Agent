@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Developer Documentation — Attestor Vault</title>
+  <meta name="description" content="Attestor Vault developer docs: claim structure, issuer/verifier concepts, API usage, and security model." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f1e3d'/><rect x='28' y='42' width='44' height='30' rx='6' fill='%232563eb'/><path d='M40 42v-8a10 10 0 0 1 20 0v8' stroke='%23fff' stroke-width='6' fill='none'/></svg>" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge blue">Developers</span>
+      <h1 style="margin-top:12px">Integration guide</h1>
+      <p>Attestor Vault exposes two agent actions and one signed identity document. Everything runs over the Open Agentic Web action bridge — no API keys required for reads.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <h2>Agent actions</h2>
+      <div class="table-wrap" style="margin:18px 0 40px">
+        <table class="table">
+          <thead><tr><th>Action</th><th>Effect</th><th>Input</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td><code>get_issuer_info</code></td><td><span class="badge gray">read</span></td><td>none</td><td>issuer metadata, supported predicates, ECDSA P-256 public JWK</td></tr>
+            <tr><td><code>issue_predicates</code></td><td><span class="badge gray">read</span></td><td><code>{ targetMonthlyRent: number }</code></td><td>three signed claims + withheld-fields list</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Endpoints</h2>
+      <div class="card" style="margin:18px 0 40px">
+        <table class="table" style="border:0">
+          <tbody>
+            <tr><td style="border:0"><code>GET /agent-manifest.json</code></td><td style="border:0" class="muted">Site manifest with action registry</td></tr>
+            <tr><td style="border:0"><code>GET /.well-known/agent-facts.json</code></td><td style="border:0" class="muted">Signed issuer identity (did:web)</td></tr>
+            <tr><td style="border:0"><code>GET /attestor_vault.network.json</code></td><td style="border:0" class="muted">Compiled agent network</td></tr>
+            <tr><td style="border:0"><code>GET /bridge/action-bridge.html</code></td><td style="border:0" class="muted">Cross-origin action bridge</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Usage example</h2>
+      <pre class="mono" style="background:var(--navy);color:#e2e8f0;padding:22px;border-radius:14px;overflow:auto;font-size:.8rem;line-height:1.7">// 1. Fetch issuer public key
+const info = await actions.call("attestor_vault", "get_issuer_info", {});
+
+// 2. Issue predicates for a $2,400/mo target
+const { claims } = await actions.call("attestor_vault", "issue_predicates",
+  { targetMonthlyRent: 2400 });
+
+// 3. Verify each claim locally (no network call)
+for (const claim of claims) {
+  const ok = await verifyPredicateClaim(claim, {
+    trustedIssuers: { "attestor-vault-v1": info.publicKeyJwk }
+  });
+}</pre>
+
+      <h2 style="margin-top:44px">Supported predicates</h2>
+      <div class="grid cols-3" style="margin-top:18px">
+        <div class="card"><code>income_tier_3x</code><p class="muted" style="font-size:.9rem;margin:8px 0 0">monthly income ≥ 3 × target rent; optional tier label</p></div>
+        <div class="card"><code>employment_12m_plus</code><p class="muted" style="font-size:.9rem;margin:8px 0 0">≥ 12 months continuous employment</p></div>
+        <div class="card"><code>clean_ledger</code><p class="muted" style="font-size:.9rem;margin:8px 0 0">zero NSF / bounced-rent events</p></div>
+      </div>
+
+      <div class="callout warn" style="margin-top:36px">
+        <strong>Demo scope.</strong> This issuer uses deterministic fixtures and browser-ephemeral keys. It is not a real bank, employer, or credit bureau connection, and issued claims are for demonstration only.
+      </div>
+    </div>
+  </section>
+
+  <div data-footer"></div>
+  <script type="module">
+    import { mountChrome } from "/assets/site-ui.js";
+    mountChrome();
+  </script>
+  <script type="module" src="/script.js"></script>
+  <script type="module" src="/site.js"></script>
+</body>
+</html>

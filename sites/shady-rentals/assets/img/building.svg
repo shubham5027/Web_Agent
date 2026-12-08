@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Apartment building facade">
+  <defs><linearGradient id="sbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0f0"/><stop offset="1" stop-color="#eef4fa"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#sbs)"/>
+  <rect y="470" width="800" height="130" fill="#b9c9d8"/>
+  <rect x="140" y="110" width="520" height="400" fill="#4a6b96"/>
+  <rect x="140" y="110" width="520" height="30" fill="#35547a"/>
+  <g fill="#d5e4f2">
+    <rect x="175" y="160" width="60" height="66"/><rect x="275" y="160" width="60" height="66"/><rect x="375" y="160" width="60" height="66"/><rect x="475" y="160" width="60" height="66"/><rect x="575" y="160" width="60" height="66"/>
+    <rect x="175" y="260" width="60" height="66"/><rect x="275" y="260" width="60" height="66"/><rect x="375" y="260" width="60" height="66"/><rect x="475" y="260" width="60" height="66"/><rect x="575" y="260" width="60" height="66"/>
+    <rect x="175" y="360" width="60" height="66"/><rect x="275" y="360" width="60" height="66"/><rect x="375" y="360" width="60" height="66"/><rect x="475" y="360" width="60" height="66"/><rect x="575" y="360" width="60" height="66"/>
+    <rect x="175" y="455" width="60" height="45"/><rect x="275" y="455" width="60" height="45"/><rect x="375" y="455" width="60" height="45"/><rect x="475" y="455" width="60" height="45"/><rect x="575" y="455" width="60" height="45"/>
+  </g>
+  <rect x="360" y="440" width="80" height="70" fill="#2f4a6e"/>
+</svg>

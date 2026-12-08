@@ -3,49 +3,109 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Attestor Vault — Bank &amp; Employment Authority</title>
-  <link rel="agent-manifest" href="./agent-manifest.json" />
-  <style>
-    :root { --ink:#172554; --blue:#3454d1; --violet:#6948c7; --paper:#f5f7ff; --line:#d9e0fa; }
-    * { box-sizing:border-box; } body { font-family:Inter,ui-sans-serif,system-ui,sans-serif; max-width:1100px; margin:0 auto; padding:0 28px 72px; color:var(--ink); background:var(--paper); line-height:1.55; }
-    body::before { content:"ATTESTOR VAULT     IDENTITY & ELIGIBILITY"; display:block; margin:0 -28px 32px; padding:18px 28px; background:#101b43; color:#fff; font-size:.8rem; font-weight:800; letter-spacing:.13em; }
-    header { padding:40px; border-radius:22px; color:#fff; background:radial-gradient(circle at 84% 15%,rgba(152,129,255,.68),transparent 28%),linear-gradient(125deg,#101b43,#263f9f 64%,#496ad8); box-shadow:0 22px 46px rgba(30,49,135,.18); } header h1 { font-size:clamp(2.1rem,5vw,4rem); line-height:1.02; letter-spacing:-.045em; margin:14px 0; max-width:720px; } header p { max-width:650px; color:#e4e9ff; font-size:1.05rem; }
-    .badge { display:inline-block; background:#e5e8ff; color:#2e46ae; padding:5px 10px; border-radius:999px; font-size:.73rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; } .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:27px; margin:24px 0; box-shadow:0 8px 25px rgba(42,62,141,.04); } h2 { margin-top:0; font-size:1.2rem; }
-    ul { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } li { padding:17px; border:1px solid #dfe5ff; border-radius:12px; background:#fafbff; font-size:.9rem; } code { color:#344ac1; font-weight:800; } button { background:#344fc7; color:#fff; border:0; border-radius:8px; cursor:pointer; padding:12px 16px; font:inherit; font-weight:800; } button:hover { background:#263fa5; } pre { margin-top:18px; background:#101b43; color:#e2e8f0; padding:18px; border-radius:12px; overflow:auto; font-size:.8rem; max-height:330px; } #assistant { background:#fafbff; } #assistant-status { color:#4d5e99; font-weight:600; }
-    @media (max-width:680px) { body { padding:0 16px 44px; } body::before { margin:0 -16px 20px; padding:15px 16px; font-size:.68rem; } header { padding:28px; } ul { grid-template-columns:1fr; } }
-  </style>
-  <script type="module" src="./script.js"></script>
-  <script type="module" src="./site.js"></script>
+  <title>Attestor Vault — Your Financial Information. Your Control.</title>
+  <meta name="description" content="Secure eligibility verification without unnecessary disclosure of personal financial data. Signed predicates, zero raw PII." />
+  <link rel="agent-manifest" href="/agent-manifest.json" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f1e3d'/><rect x='28' y='42' width='44' height='30' rx='6' fill='%232563eb'/><path d='M40 42v-8a10 10 0 0 1 20 0v8' stroke='%23fff' stroke-width='6' fill='none'/></svg>" />
 </head>
 <body>
-  <header>
-    <span class="badge">Cryptographic Attestor</span>
-    <h1>Attestor Vault — Selective Disclosure Issuer</h1>
-    <p>Issues WebCrypto ECDSA P-256 signed predicates without exposing raw balances, IBANs, or salaries.</p>
-  </header>
+  <div data-header></div>
 
-  <section class="card">
-    <h2>Supported Predicates</h2>
-    <ul>
-      <li><code>income_tier_3x</code> — Verifies gross income meets 3× monthly rent</li>
-      <li><code>employment_12m_plus</code> — Verifies ≥ 12 months continuous employment</li>
-      <li><code>clean_ledger</code> — Verifies zero NSF/delinquency events</li>
-    </ul>
-    <button id="btn-preview-claims" type="button">Issue Sample Signed Claims</button>
-    <pre id="claims-preview">Click above to generate signed ECDSA P-256 claims.</pre>
-  </section>
-
-  <section id="assistant" class="card" aria-labelledby="assistant-heading">
-    <h2 id="assistant-heading">Attestor Vault Assistant</h2>
-    <p id="assistant-status" role="status">Connecting assistant…</p>
-    <div id="agent-app">
-      <div data-ns-slot="header"></div>
-      <div class="assistant-panels">
-        <div data-ns-slot="chat"></div>
-        <div data-ns-slot="agents"></div>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Selective Disclosure Verification</p>
+      <h1>Your financial information. Your control.</h1>
+      <p class="lede">Secure eligibility verification without unnecessary disclosure of personal financial data. Attestor Vault issues cryptographically signed predicates — pass/fail answers, never your account numbers.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/dashboard/">Open Demo Dashboard</a>
+        <a class="btn ghost" href="/developers/">Developer Docs</a>
       </div>
-      <div data-ns-slot="settings"></div>
     </div>
   </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>A three-step flow that proves eligibility while revealing nothing else.</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card"><h3>1 · Verify once</h3><p class="muted">Our issuer evaluates your records against the requested threshold and produces signed boolean claims — for example "income meets 3× rent" or "employed 12+ months".</p></div>
+        <div class="card"><h3>2 · Share selectively</h3><p class="muted">You (or your agent) hand the verifier only the signed claims it needs. Raw income, balances, IBANs, and SSNs never leave the vault.</p></div>
+        <div class="card"><h3>3 · Verify offline</h3><p class="muted">The verifier checks the ECDSA P-256 signature against our published key — entirely in the browser. No server call, no data leak, fail-closed on any mismatch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Supported claims</h2>
+          <p class="muted">Three predicate types cover the eligibility checks landlords actually need — nothing more.</p>
+          <table class="table">
+            <tr><th>Predicate</th><th>What it proves</th></tr>
+            <tr><td><code>income_tier_3x</code></td><td>Gross income meets 3× the target monthly rent</td></tr>
+            <tr><td><code>employment_12m_plus</code></td><td>12+ months continuous employment</td></tr>
+            <tr><td><code>clean_ledger</code></td><td>Zero NSF/bounced-payment events on record</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Privacy commitment</h3>
+          <ul class="timeline">
+            <li>Raw balances, salaries, IBANs, and SSNs are structurally withheld — the issuer never serializes them into a claim.</li>
+            <li>Claims expire after one hour and carry a random nonce.</li>
+            <li>A PII firewall inspects every outbound payload and blocks anything that smells like raw financial data.</li>
+            <li>Verification is deterministic — no LLM ever sees or judges your financials.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>See a live issuance</h2><p class="muted">Generate real ECDSA P-256 signed claims in your browser — the signature is produced by WebCrypto at click time.</p></div>
+      <div class="card">
+        <div class="form-grid">
+          <div>
+            <label for="demo-rent">Target monthly rent (USD)</label>
+            <input id="demo-rent" type="number" min="100" step="50" value="2400" />
+          </div>
+          <div style="display:flex;align-items:end">
+            <button class="btn teal" id="btn-preview-claims" type="button" style="width:100%">Issue Sample Signed Claims</button>
+          </div>
+        </div>
+        <pre id="claims-preview" class="mono" style="margin-top:18px;background:var(--navy);color:#e2e8f0;padding:18px;border-radius:12px;overflow:auto;font-size:.8rem;max-height:340px">Click above to generate signed ECDSA P-256 claims.</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="assistant" class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Attestor Vault Assistant</h2>
+        <p id="assistant-status" role="status">Connecting assistant…</p>
+      </div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer"></div>
+  <script type="module">
+    import { mountChrome } from "/assets/site-ui.js";
+    mountChrome();
+    document.getElementById("demo-rent").addEventListener("change", () => {});
+  </script>
+  <script type="module" src="/script.js"></script>
+  <script type="module" src="/site.js"></script>
 </body>
 </html>
